@@ -221,3 +221,35 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ==============================
+# MULETRACE project exclusions
+# ==============================
+
+# Python environments
+.venv/
+venv/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+
+# Keep example environment file
+!.env.example
+
+# Generated datasets and model outputs
+datasets/processed/
+
+# External cloned repositories
+external/
+
+# Generated model files
+*.pkl
+*.joblib
+
+# macOS
+.DS_Store
