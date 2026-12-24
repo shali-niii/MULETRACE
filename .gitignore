@@ -253,3 +253,8 @@ external/
 
 # macOS
 .DS_Store
+# MULETRACE generated model artifacts
+backend/models/
+
+# Dataset files
+datasets/
