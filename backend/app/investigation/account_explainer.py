@@ -7,7 +7,6 @@ from pathlib import Path
 from xgboost import XGBClassifier
 
 
-# Project paths
 BASE_PATH = Path("datasets/processed/amlsim")
 TEMPORAL_PATH = BASE_PATH / "temporal"
 
@@ -15,16 +14,13 @@ FEATURE_PATH = TEMPORAL_PATH / "temporal_node_features.csv"
 DATA_PATH = TEMPORAL_PATH / "ml_dataset"
 
 MODEL_PATH = Path("backend/models")
-
 OUTPUT_PATH = TEMPORAL_PATH / "investigations"
 
-# Validation-selected thresholds
 THRESHOLDS = {
     "Random Forest": 0.65,
     "XGBoost": 0.85
 }
 
-# Features used during training
 FEATURES = [
     "init_balance",
     "in_degree",
@@ -48,23 +44,20 @@ class AccountExplainer:
 
         print("Loading MULETRACE investigation engine...")
 
-        # Load account features
         self.accounts = pd.read_csv(FEATURE_PATH)
+        self.accounts["nodeid"] = self.accounts["nodeid"].astype(str)
 
-        # Load validation background data
         X_val = pd.read_csv(DATA_PATH / "X_val.csv")
 
-        self.background = X_val.sample(
+        self.background = X_val[FEATURES].sample(
             n=min(100, len(X_val)),
             random_state=42
         )
 
-        # Load Random Forest
         rf = joblib.load(
             MODEL_PATH / "temporal_random_forest_baseline.joblib"
         )
 
-        # Load XGBoost
         xgb = XGBClassifier()
         xgb.load_model(
             str(MODEL_PATH / "temporal_xgboost_baseline.json")
@@ -75,7 +68,6 @@ class AccountExplainer:
             "XGBoost": xgb
         }
 
-        # Initialize SHAP explainers
         self.explainers = {}
 
         for name, model in self.models.items():
@@ -87,18 +79,25 @@ class AccountExplainer:
                 model_output="probability"
             )
 
+        OUTPUT_PATH.mkdir(parents=True, exist_ok=True)
+
         print("Both models loaded successfully.")
+
+    # --------------------------------------------------
+    # INDIVIDUAL ACCOUNT INVESTIGATION WITH SHAP
+    # --------------------------------------------------
 
     def investigate(self, account_id):
 
-        # Find account
+        account_id = str(account_id)
+
         account = self.accounts[
             self.accounts["nodeid"] == account_id
         ]
 
         if account.empty:
             print(f"Account {account_id} not found.")
-            return
+            return None
 
         X_account = account[FEATURES]
 
@@ -108,16 +107,16 @@ class AccountExplainer:
 
         print(f"\nAccount ID: {account_id}")
 
-        results = []
+        model_results = {}
+        explanations = {}
 
         for name, model in self.models.items():
 
             threshold = THRESHOLDS[name]
 
-            # Predict probability
-            probability = model.predict_proba(
-                X_account
-            )[0][1]
+            probability = float(
+                model.predict_proba(X_account)[0][1]
+            )
 
             classification = (
                 "FLAGGED"
@@ -125,7 +124,6 @@ class AccountExplainer:
                 else "NOT FLAGGED"
             )
 
-            # SHAP explanation
             shap_values = self.explainers[name].shap_values(
                 X_account
             )
@@ -159,17 +157,19 @@ class AccountExplainer:
                 ascending=False
             )
 
-            # Store results
-            results.append({
-                "Model": name,
-                "Risk_Probability": probability,
-                "Threshold": threshold,
-                "Classification": classification
-            })
+            model_results[name] = {
+                "risk_probability": probability,
+                "threshold": threshold,
+                "classification": classification
+            }
 
-            # Display model results
+            explanations[name] = (
+                explanation.head(10).to_dict(orient="records")
+            )
+
             print(f"\n{name}")
             print("-" * 50)
+
             print(f"Risk Probability: {probability:.2%}")
             print(f"Decision Threshold: {threshold:.2f}")
             print(f"Classification: {classification}")
@@ -187,28 +187,19 @@ class AccountExplainer:
                 ].head(10).to_string(index=False)
             )
 
-            # Save explanation
-            OUTPUT_PATH.mkdir(
-                parents=True,
-                exist_ok=True
-            )
-
             model_file = (
                 name.lower().replace(" ", "_")
                 + "_explanation.csv"
             )
 
             explanation.to_csv(
-                OUTPUT_PATH /
-                f"account_{account_id}_{model_file}",
+                OUTPUT_PATH / f"account_{account_id}_{model_file}",
                 index=False
             )
 
-        # Display transaction statistics
-        print("\nTRANSACTION STATISTICS")
-        print("-" * 50)
+        # Transaction statistics
 
-        statistics = [
+        statistics_features = [
             "in_degree",
             "out_degree",
             "unique_senders",
@@ -218,18 +209,31 @@ class AccountExplainer:
             "total_transactions"
         ]
 
-        for feature in statistics:
-            print(
-                f"{feature}: "
-                f"{account.iloc[0][feature]}"
-            )
+        statistics = {
+            feature: float(account.iloc[0][feature])
+            for feature in statistics_features
+        }
 
-        # Save model comparison
-        results_df = pd.DataFrame(results)
+        print("\nTRANSACTION STATISTICS")
+        print("-" * 50)
+
+        for feature, value in statistics.items():
+            print(f"{feature}: {value}")
+
+        # Model comparison
+
+        results_df = pd.DataFrame([
+            {
+                "Model": name,
+                "Risk_Probability": values["risk_probability"],
+                "Threshold": values["threshold"],
+                "Classification": values["classification"]
+            }
+            for name, values in model_results.items()
+        ])
 
         results_df.to_csv(
-            OUTPUT_PATH /
-            f"account_{account_id}_model_comparison.csv",
+            OUTPUT_PATH / f"account_{account_id}_model_comparison.csv",
             index=False
         )
 
@@ -239,11 +243,174 @@ class AccountExplainer:
 
         print("\nInvestigation reports saved successfully.")
 
+        return {
+            "account_id": account_id,
+            "models": model_results,
+            "shap_explanations": explanations,
+            "transaction_statistics": statistics
+        }
+
+    # --------------------------------------------------
+    # BATCH RISK SCORING FOR CONNECTED ACCOUNTS
+    # --------------------------------------------------
+
+    def score_connected_accounts(self, account_ids):
+
+        print("\n" + "=" * 70)
+        print("       CONNECTED ACCOUNT RISK ASSESSMENT")
+        print("=" * 70)
+
+        # Convert IDs to strings and remove duplicates
+
+        account_ids = list(
+            dict.fromkeys(str(account_id) for account_id in account_ids)
+        )
+
+        if not account_ids:
+
+            print("No connected accounts available.")
+
+            return pd.DataFrame()
+
+        # Retrieve features for connected accounts
+
+        connected_data = self.accounts[
+            self.accounts["nodeid"].isin(account_ids)
+        ].copy()
+
+        missing_ids = set(account_ids) - set(
+            connected_data["nodeid"]
+        )
+
+        if missing_ids:
+
+            print(
+                "\nAccounts missing from feature dataset:",
+                sorted(missing_ids)
+            )
+
+        if connected_data.empty:
+
+            print("No matching accounts found in feature dataset.")
+
+            return pd.DataFrame()
+
+        X_connected = connected_data[FEATURES]
+
+        results = pd.DataFrame({
+            "account_id": connected_data["nodeid"].values
+        })
+
+        # Generate predictions using both models
+
+        for name, model in self.models.items():
+
+            probabilities = model.predict_proba(
+                X_connected
+            )[:, 1]
+
+            threshold = THRESHOLDS[name]
+
+            prefix = (
+                "rf" if name == "Random Forest" else "xgb"
+            )
+
+            results[f"{prefix}_risk_probability"] = probabilities
+
+            results[f"{prefix}_threshold"] = threshold
+
+            results[f"{prefix}_classification"] = np.where(
+                probabilities >= threshold,
+                "FLAGGED",
+                "NOT FLAGGED"
+            )
+
+        # Identify agreement between models
+
+        results["flagged_by_both"] = (
+            (results["rf_classification"] == "FLAGGED")
+            &
+            (results["xgb_classification"] == "FLAGGED")
+        )
+
+        results["flagged_by_either"] = (
+            (results["rf_classification"] == "FLAGGED")
+            |
+            (results["xgb_classification"] == "FLAGGED")
+        )
+
+        # Calculate highest individual model probability
+
+        results["highest_risk_probability"] = results[
+            [
+                "rf_risk_probability",
+                "xgb_risk_probability"
+            ]
+        ].max(axis=1)
+
+        # Rank accounts by highest predicted probability
+
+        results = results.sort_values(
+            by="highest_risk_probability",
+            ascending=False
+        ).reset_index(drop=True)
+
+        results.insert(
+            0,
+            "risk_rank",
+            range(1, len(results) + 1)
+        )
+
+        # Save results
+
+        output_file = (
+            OUTPUT_PATH / "connected_account_risk_assessment.csv"
+        )
+
+        results.to_csv(
+            output_file,
+            index=False
+        )
+
+        # Summary
+
+        total = len(results)
+
+        rf_flagged = (
+            results["rf_classification"] == "FLAGGED"
+        ).sum()
+
+        xgb_flagged = (
+            results["xgb_classification"] == "FLAGGED"
+        ).sum()
+
+        both_flagged = results["flagged_by_both"].sum()
+
+        either_flagged = results["flagged_by_either"].sum()
+
+        print("\nRISK ASSESSMENT SUMMARY")
+        print("-" * 60)
+
+        print("Total connected accounts assessed:", total)
+        print("Random Forest flagged:", rf_flagged)
+        print("XGBoost flagged:", xgb_flagged)
+        print("Flagged by both models:", both_flagged)
+        print("Flagged by either model:", either_flagged)
+
+        print("\nTOP 10 HIGHEST-RISK CONNECTED ACCOUNTS")
+        print("-" * 60)
+
+        print(results.head(10).to_string(index=False))
+
+        print("\nResults saved to:", output_file)
+
+        return results
+
 
 if __name__ == "__main__":
 
     investigator = AccountExplainer()
 
-    account_id = int(input("\nEnter Account ID: "))
+    account_id = input("\nEnter Account ID: ").strip()
 
     investigator.investigate(account_id)
