@@ -1,0 +1,187 @@
+{
+    "investigation_account_id": "1055",
+    "cluster_id": "CLUSTER_2",
+    "accounts": [
+        {
+            "account_id": "3835",
+            "incoming_transactions": 4,
+            "outgoing_transactions": 11,
+            "total_received": 1023.46,
+            "total_sent": 1310.41,
+            "unique_senders": 4,
+            "unique_receivers": 6,
+            "repeated_outgoing_amounts": {
+                "215.02": 6
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "4309",
+            "incoming_transactions": 18,
+            "outgoing_transactions": 2,
+            "total_received": 1828.6,
+            "total_sent": 252.96,
+            "unique_senders": 8,
+            "unique_receivers": 2,
+            "repeated_outgoing_amounts": {
+                "126.48": 2
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "8975",
+            "incoming_transactions": 8,
+            "outgoing_transactions": 7,
+            "total_received": 1882.78,
+            "total_sent": 854.33,
+            "unique_senders": 8,
+            "unique_receivers": 3,
+            "repeated_outgoing_amounts": {
+                "418.92": 2
+            },
+            "account_role": "INTERMEDIATE"
+        }
+    ],
+    "cluster_structure": {
+        "cluster_account_count": 3,
+        "internal_transaction_count": 11,
+        "external_transaction_count": 28,
+        "internal_transaction_amount": 251.8,
+        "external_transaction_amount": 6648.94,
+        "directed_cycle_count": 0,
+        "directed_cycles": []
+    },
+    "transaction_timeline": [
+        {
+            "time": 20,
+            "transaction_count": 1,
+            "total_amount": 215.02
+        },
+        {
+            "time": 26,
+            "transaction_count": 2,
+            "total_amount": 670.76
+        },
+        {
+            "time": 29,
+            "transaction_count": 2,
+            "total_amount": 633.94
+        },
+        {
+            "time": 30,
+            "transaction_count": 1,
+            "total_amount": 418.92
+        },
+        {
+            "time": 38,
+            "transaction_count": 1,
+            "total_amount": 139.61
+        },
+        {
+            "time": 45,
+            "transaction_count": 1,
+            "total_amount": 261.16
+        },
+        {
+            "time": 49,
+            "transaction_count": 1,
+            "total_amount": 119.3
+        },
+        {
+            "time": 51,
+            "transaction_count": 1,
+            "total_amount": 141.13
+        },
+        {
+            "time": 53,
+            "transaction_count": 1,
+            "total_amount": 215.02
+        },
+        {
+            "time": 55,
+            "transaction_count": 1,
+            "total_amount": 215.02
+        },
+        {
+            "time": 60,
+            "transaction_count": 5,
+            "total_amount": 16.49
+        },
+        {
+            "time": 63,
+            "transaction_count": 1,
+            "total_amount": 374.77
+        },
+        {
+            "time": 70,
+            "transaction_count": 3,
+            "total_amount": 406.96
+        },
+        {
+            "time": 77,
+            "transaction_count": 1,
+            "total_amount": 117.68
+        },
+        {
+            "time": 79,
+            "transaction_count": 1,
+            "total_amount": 215.02
+        },
+        {
+            "time": 80,
+            "transaction_count": 1,
+            "total_amount": 133.5
+        },
+        {
+            "time": 95,
+            "transaction_count": 1,
+            "total_amount": 420.57
+        },
+        {
+            "time": 97,
+            "transaction_count": 6,
+            "total_amount": 208.84
+        },
+        {
+            "time": 99,
+            "transaction_count": 1,
+            "total_amount": 215.02
+        },
+        {
+            "time": 101,
+            "transaction_count": 1,
+            "total_amount": 403.76
+        },
+        {
+            "time": 110,
+            "transaction_count": 1,
+            "total_amount": 313.47
+        },
+        {
+            "time": 115,
+            "transaction_count": 1,
+            "total_amount": 117.68
+        },
+        {
+            "time": 121,
+            "transaction_count": 1,
+            "total_amount": 526.3
+        },
+        {
+            "time": 133,
+            "transaction_count": 1,
+            "total_amount": 159.11
+        },
+        {
+            "time": 134,
+            "transaction_count": 1,
+            "total_amount": 4.28
+        },
+        {
+            "time": 141,
+            "transaction_count": 1,
+            "total_amount": 237.41
+        }
+    ],
+    "interpretation": "This analysis describes observed transaction behaviour among cluster members and their external counterparties. Account roles are heuristic descriptions, not confirmed criminal roles."
+}

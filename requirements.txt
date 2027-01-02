@@ -1,0 +1,12 @@
+streamlit
+pandas
+numpy
+networkx
+scikit-learn
+xgboost
+shap
+joblib
+matplotlib
+plotly
+pyvis
+reportlab

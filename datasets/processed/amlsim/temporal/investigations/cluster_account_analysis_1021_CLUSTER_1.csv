@@ -1,0 +1,5 @@
+account_id,incoming_transactions,outgoing_transactions,total_received,total_sent,unique_senders,unique_receivers,repeated_outgoing_amounts,account_role
+19983,78,100,21589.78,32076.0,76,100,{'320.76': 100},INTERMEDIATE
+19987,105,110,29812.45,30854.48,102,100,"{'307.79': 100, '11.38': 5, '4.12': 2}",INTERMEDIATE
+8351,9,16,1538.37,2039.78,6,11,"{'178.63': 11, '14.97': 5}",INTERMEDIATE
+9999,162,209,46602.91,64221.08,158,203,"{'317.64': 202, '10.48': 5}",INTERMEDIATE

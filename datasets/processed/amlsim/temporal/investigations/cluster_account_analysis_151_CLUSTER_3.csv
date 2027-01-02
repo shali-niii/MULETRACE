@@ -1,0 +1,3 @@
+account_id,incoming_transactions,outgoing_transactions,total_received,total_sent,unique_senders,unique_receivers,repeated_outgoing_amounts,account_role
+18533,11,17,2686.34,4593.79,9,12,"{'375.97': 12, '16.43': 5}",INTERMEDIATE
+3916,6,8,723.15,1721.74,4,6,"{'281.48': 6, '16.43': 2}",INTERMEDIATE

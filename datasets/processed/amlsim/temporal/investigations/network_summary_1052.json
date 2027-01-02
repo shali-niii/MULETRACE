@@ -1,0 +1,103 @@
+{
+    "investigated_account": "1052",
+    "original_account_assessment": {
+        "Random Forest": {
+            "risk_probability": 0.05642089077934477,
+            "threshold": 0.65,
+            "classification": "NOT FLAGGED"
+        },
+        "XGBoost": {
+            "risk_probability": 0.13635870814323425,
+            "threshold": 0.85,
+            "classification": "NOT FLAGGED"
+        }
+    },
+    "transaction_patterns": {
+        "fan_in_detected": false,
+        "fan_out_detected": false
+    },
+    "transaction_flow": {
+        "forward_paths": 13,
+        "backward_paths": 36
+    },
+    "connected_account_statistics": {
+        "total_connected_accounts": 47,
+        "random_forest_flagged": 7,
+        "xgboost_flagged": 6,
+        "flagged_by_both": 6,
+        "flagged_by_either": 7
+    },
+    "highest_risk_connected_accounts": [
+        {
+            "account_id": "5005",
+            "rf_risk_probability": 0.9842747169494754,
+            "xgb_risk_probability": 0.9972546696662903,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "9702",
+            "rf_risk_probability": 0.8692136483206694,
+            "xgb_risk_probability": 0.9939423203468323,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "19999",
+            "rf_risk_probability": 0.978630984565171,
+            "xgb_risk_probability": 0.9823097586631775,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "19613",
+            "rf_risk_probability": 0.9221723169574289,
+            "xgb_risk_probability": 0.9805358648300171,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "19992",
+            "rf_risk_probability": 0.9441293083101868,
+            "xgb_risk_probability": 0.9482545852661133,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "9982",
+            "rf_risk_probability": 0.8593581927271309,
+            "xgb_risk_probability": 0.9451872706413269,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "FLAGGED"
+        },
+        {
+            "account_id": "9766",
+            "rf_risk_probability": 0.7283449157163584,
+            "xgb_risk_probability": 0.8172315359115601,
+            "rf_classification": "FLAGGED",
+            "xgb_classification": "NOT FLAGGED"
+        },
+        {
+            "account_id": "9929",
+            "rf_risk_probability": 0.4744283600642641,
+            "xgb_risk_probability": 0.750275731086731,
+            "rf_classification": "NOT FLAGGED",
+            "xgb_classification": "NOT FLAGGED"
+        },
+        {
+            "account_id": "8651",
+            "rf_risk_probability": 0.41632227156655555,
+            "xgb_risk_probability": 0.6927938461303711,
+            "rf_classification": "NOT FLAGGED",
+            "xgb_classification": "NOT FLAGGED"
+        },
+        {
+            "account_id": "1818",
+            "rf_risk_probability": 0.5276647869243553,
+            "xgb_risk_probability": 0.592876136302948,
+            "rf_classification": "NOT FLAGGED",
+            "xgb_classification": "NOT FLAGGED"
+        }
+    ],
+    "interpretation": "Model predictions and structural transaction patterns are investigation indicators, not proof of money-mule activity."
+}

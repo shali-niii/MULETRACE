@@ -26,18 +26,16 @@ class InvestigationReportGenerator:
 
         self.account_id = str(account_id)
 
-        self.base_dir = Path(
-            "datasets/processed/amlsim/temporal/investigations"
+        self.root_dir = Path(__file__).resolve().parents[3]
+
+        self.base_dir = (
+            self.root_dir
+            / "datasets/processed/amlsim/temporal/investigations"
         )
 
-        self.output_dir = Path(
-            "datasets/reports"
-        )
+        self.output_dir = self.root_dir / "datasets/reports"
 
-        self.output_dir.mkdir(
-            parents=True,
-            exist_ok=True
-        )
+        self.output_dir.mkdir(parents=True, exist_ok=True)
 
         self.output_file = (
             self.output_dir
@@ -54,12 +52,18 @@ class InvestigationReportGenerator:
 
         path = self.base_dir / filename
 
+        if not path.exists():
+            return None
+
         with open(path, "r", encoding="utf-8") as file:
             return json.load(file)
 
     def load_csv(self, filename):
 
         path = self.base_dir / filename
+
+        if not path.exists():
+            return pd.DataFrame()
 
         return pd.read_csv(path)
 
@@ -71,13 +75,10 @@ class InvestigationReportGenerator:
             f"network_summary_{self.account_id}.json"
         )
 
-        self.cluster_data = self.load_json(
-            "cluster_analysis_CLUSTER_1.json"
-        )
-
-        self.cluster_summary = self.load_json(
-            "suspicious_cluster_summary.json"
-        )
+        if self.network_data is None:
+            raise FileNotFoundError(
+                f"Network summary for account {self.account_id} not found."
+            )
 
         self.model_comparison = self.load_csv(
             f"account_{self.account_id}_model_comparison.csv"
@@ -91,11 +92,39 @@ class InvestigationReportGenerator:
             f"account_{self.account_id}_xgboost_explanation.csv"
         )
 
-        self.cluster_accounts = self.load_csv(
-            "cluster_account_analysis_CLUSTER_1.csv"
+        self.connected_risk = self.load_csv(
+            "connected_account_risk_assessment.csv"
         )
 
-        print("All investigation data loaded successfully.")
+        self.cluster_summary = self.load_json(
+            "suspicious_cluster_summary.json"
+        )
+
+        self.cluster_analyses = []
+
+        if self.cluster_summary:
+
+            for cluster in self.cluster_summary.get("clusters", []):
+
+                cluster_id = cluster["cluster_id"]
+
+                cluster_json = self.load_json(
+                    f"cluster_analysis_{cluster_id}.json"
+                )
+
+                cluster_csv = self.load_csv(
+                    f"cluster_account_analysis_{cluster_id}.csv"
+                )
+
+                if cluster_json:
+
+                    self.cluster_analyses.append({
+                        "summary": cluster,
+                        "analysis": cluster_json,
+                        "accounts": cluster_csv
+                    })
+
+        print("Investigation data loaded successfully.")
 
     # --------------------------------------------------
     # PDF STYLES
@@ -171,14 +200,11 @@ class InvestigationReportGenerator:
             ("BACKGROUND", (0, 0), (-1, 0),
              colors.HexColor("#17365D")),
 
-            ("TEXTCOLOR", (0, 0), (-1, 0),
-             colors.white),
+            ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
 
-            ("FONTNAME", (0, 0), (-1, 0),
-             "Helvetica-Bold"),
+            ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
 
-            ("FONTNAME", (0, 1), (-1, -1),
-             "Helvetica"),
+            ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
 
             ("FONTSIZE", (0, 0), (-1, -1), 8),
 
@@ -186,10 +212,7 @@ class InvestigationReportGenerator:
              0.4, colors.HexColor("#D6DEE8")),
 
             ("ROWBACKGROUNDS", (0, 1), (-1, -1),
-             [
-                 colors.white,
-                 colors.HexColor("#F1F5F9")
-             ]),
+             [colors.white, colors.HexColor("#F1F5F9")]),
 
             ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
 
@@ -218,26 +241,29 @@ class InvestigationReportGenerator:
 
         stats = self.network_data["connected_account_statistics"]
 
+        flow = self.network_data["transaction_flow"]
+
+        patterns = self.network_data["transaction_patterns"]
+
         data = [
             ["Parameter", "Value"],
 
             ["Investigated Account", self.account_id],
 
             ["Connected Accounts",
-             stats["total_connected_accounts"]],
+             stats.get("total_connected_accounts", 0)],
 
             ["Forward Transaction Paths",
-             self.network_data["transaction_flow"]["forward_paths"]],
+             flow.get("forward_paths", 0)],
 
             ["Backward Transaction Paths",
-             self.network_data["transaction_flow"]["backward_paths"]],
+             flow.get("backward_paths", 0)],
 
             ["Fan-in Detected",
-             str(self.network_data["transaction_patterns"]["fan_in_detected"])],
+             str(patterns.get("fan_in_detected", False))],
 
             ["Fan-out Detected",
-             str(self.network_data["transaction_patterns"]["fan_out_detected"])]
-
+             str(patterns.get("fan_out_detected", False))]
         ]
 
         story.append(self.create_table(
@@ -272,19 +298,20 @@ class InvestigationReportGenerator:
             "Classification"
         ]]
 
-        for _, row in self.model_comparison.iterrows():
+        if not self.model_comparison.empty:
 
-            data.append([
+            for _, row in self.model_comparison.iterrows():
 
-                row["Model"],
+                data.append([
+                    str(row["Model"]),
+                    f"{float(row['Risk_Probability']):.2%}",
+                    f"{float(row['Threshold']):.2f}",
+                    str(row["Classification"])
+                ])
 
-                f"{row['Risk_Probability']:.2%}",
+        else:
 
-                f"{row['Threshold']:.2f}",
-
-                row["Classification"]
-
-            ])
+            data.append(["No model results", "-", "-", "-"])
 
         story.append(self.create_table(
             data,
@@ -294,10 +321,9 @@ class InvestigationReportGenerator:
         story.append(Spacer(1, 8))
 
         story.append(Paragraph(
-            "Both models classified the investigated account as NOT FLAGGED. "
-            "The probabilities represent model outputs on the synthetic "
-            "AMLSim dataset and should not be interpreted as real-world "
-            "money-mule probabilities.",
+            "Model probabilities represent predictions on the synthetic "
+            "AMLSim dataset. They should not be interpreted as "
+            "real-world money-mule probabilities.",
             self.styles["BodyCustom"]
         ))
 
@@ -319,19 +345,20 @@ class InvestigationReportGenerator:
             "Impact"
         ]]
 
-        for _, row in dataframe.head(10).iterrows():
+        if dataframe.empty:
 
-            data.append([
+            data.append(["No explanation available", "-", "-", "-"])
 
-                str(row["Feature"]),
+        else:
 
-                f"{row['Feature_Value']:.2f}",
+            for _, row in dataframe.head(10).iterrows():
 
-                f"{row['SHAP_Contribution']:.4f}",
-
-                str(row["Impact"])
-
-            ])
+                data.append([
+                    str(row["Feature"]),
+                    f"{float(row['Feature_Value']):.2f}",
+                    f"{float(row['SHAP_Contribution']):.4f}",
+                    str(row["Impact"])
+                ])
 
         story.append(self.create_table(
             data,
@@ -348,10 +375,10 @@ class InvestigationReportGenerator:
         ))
 
         story.append(Paragraph(
-            "SHAP contributions indicate how individual features influenced "
-            "the model output for the investigated account. Positive "
-            "contributions increase the prediction, while negative "
-            "contributions decrease it.",
+            "SHAP contributions indicate how individual features "
+            "influenced the model output for the investigated account. "
+            "Positive contributions increase the prediction, while "
+            "negative contributions decrease it.",
             self.styles["BodyCustom"]
         ))
 
@@ -366,12 +393,6 @@ class InvestigationReportGenerator:
             self.xgb_explanation,
             "XGBoost"
         )
-
-        story.append(Paragraph(
-            "SHAP contributions explain model behaviour; they do not "
-            "establish that an account participated in financial crime.",
-            self.styles["SmallCustom"]
-        ))
 
     # --------------------------------------------------
     # CONNECTED ACCOUNT ANALYSIS
@@ -390,20 +411,19 @@ class InvestigationReportGenerator:
             ["Metric", "Count"],
 
             ["Total Connected Accounts",
-             stats["total_connected_accounts"]],
+             stats.get("total_connected_accounts", 0)],
 
             ["Random Forest Flagged",
-             stats["random_forest_flagged"]],
+             stats.get("random_forest_flagged", 0)],
 
             ["XGBoost Flagged",
-             stats["xgboost_flagged"]],
+             stats.get("xgboost_flagged", 0)],
 
             ["Flagged by Both Models",
-             stats["flagged_by_both"]],
+             stats.get("flagged_by_both", 0)],
 
             ["Flagged by Either Model",
-             stats["flagged_by_either"]]
-
+             stats.get("flagged_by_either", 0)]
         ]
 
         story.append(self.create_table(
@@ -424,19 +444,19 @@ class InvestigationReportGenerator:
             "XGBoost"
         ]]
 
-        for account in self.network_data[
-            "highest_risk_connected_accounts"
-        ]:
+        if not self.connected_risk.empty:
 
-            data.append([
+            for _, account in self.connected_risk.head(10).iterrows():
 
-                account["account_id"],
+                data.append([
+                    str(account["account_id"]),
+                    f"{float(account['rf_risk_probability']):.2%}",
+                    f"{float(account['xgb_risk_probability']):.2%}"
+                ])
 
-                f"{account['rf_risk_probability']:.2%}",
+        else:
 
-                f"{account['xgb_risk_probability']:.2%}"
-
-            ])
+            data.append(["No connected accounts assessed", "-", "-"])
 
         story.append(self.create_table(
             data,
@@ -444,7 +464,7 @@ class InvestigationReportGenerator:
         ))
 
     # --------------------------------------------------
-    # CLUSTER ANALYSIS
+    # DYNAMIC CLUSTER ANALYSIS
     # --------------------------------------------------
 
     def add_cluster_analysis(self, story):
@@ -454,110 +474,178 @@ class InvestigationReportGenerator:
             self.styles["SectionHeading"]
         ))
 
-        structure = self.cluster_data["cluster_structure"]
-
-        data = [
-            ["Metric", "Value"],
-
-            ["Cluster ID",
-             self.cluster_data["cluster_id"]],
-
-            ["Cluster Accounts",
-             structure["cluster_account_count"]],
-
-            ["Internal Transactions",
-             structure["internal_transaction_count"]],
-
-            ["External Transactions",
-             structure["external_transaction_count"]],
-
-            ["Directed Cycles",
-             structure["directed_cycle_count"]]
-
-        ]
-
-        story.append(self.create_table(
-            data,
-            widths=[85 * mm, 70 * mm]
-        ))
-
-        story.append(Spacer(1, 12))
-
-        story.append(Paragraph(
-            "Cluster Member Behaviour",
-            self.styles["Heading3"]
-        ))
-
-        data = [[
-            "Account",
-            "Incoming",
-            "Outgoing",
-            "Unique Senders",
-            "Unique Receivers",
-            "Role"
-        ]]
-
-        for _, row in self.cluster_accounts.iterrows():
-
-            data.append([
-
-                str(row["account_id"]),
-
-                str(row["incoming_transactions"]),
-
-                str(row["outgoing_transactions"]),
-
-                str(row["unique_senders"]),
-
-                str(row["unique_receivers"]),
-
-                str(row["account_role"])
-
-            ])
-
-        story.append(self.create_table(
-            data,
-            widths=[
-                25 * mm,
-                24 * mm,
-                24 * mm,
-                29 * mm,
-                31 * mm,
-                25 * mm
-            ]
-        ))
-
-        story.append(Spacer(1, 10))
-
-        story.append(Paragraph(
-            "Repeated outgoing transaction amounts",
-            self.styles["Heading3"]
-        ))
-
-        for _, row in self.cluster_accounts.iterrows():
-
-            repeated = row["repeated_outgoing_amounts"]
-
-            if isinstance(repeated, str):
-                repeated = ast.literal_eval(repeated)
-
-            description = ", ".join(
-                f"{amount}: {count} transactions"
-                for amount, count in repeated.items()
-            )
+        if not self.cluster_summary:
 
             story.append(Paragraph(
-                f"Account {row['account_id']}: {description}",
+                "Cluster analysis results were not available "
+                "for this investigation.",
                 self.styles["BodyCustom"]
             ))
 
-        story.append(Paragraph(
-            "The cluster consists of three jointly flagged accounts "
-            "connected through two observed internal transactions. "
-            "The account roles are heuristic descriptions, not "
-            "confirmed criminal roles.",
-            self.styles["BodyCustom"]
+            return
+
+        clusters = self.cluster_summary.get("clusters", [])
+
+        summary_data = [
+            ["Metric", "Value"],
+
+            ["Accounts Flagged by Both Models",
+             self.cluster_summary.get(
+                 "total_accounts_flagged_by_both_models", 0
+             )],
+
+            ["Connected Clusters", len(clusters)],
+
+            ["Accounts in Clusters",
+             self.cluster_summary.get("accounts_in_clusters", 0)],
+
+            ["Isolated Suspicious Accounts",
+             len(self.cluster_summary.get(
+                 "isolated_suspicious_accounts", []
+             ))]
+        ]
+
+        story.append(self.create_table(
+            summary_data,
+            widths=[90 * mm, 65 * mm]
         ))
+
+        if not clusters:
+
+            story.append(Spacer(1, 10))
+
+            story.append(Paragraph(
+                "No connected suspicious clusters were identified "
+                "among the assessed connected accounts.",
+                self.styles["BodyCustom"]
+            ))
+
+            return
+
+        for item in self.cluster_analyses:
+
+            analysis = item["analysis"]
+
+            cluster = item["summary"]
+
+            accounts = item["accounts"]
+
+            story.append(Spacer(1, 12))
+
+            story.append(Paragraph(
+                str(cluster["cluster_id"]),
+                self.styles["Heading3"]
+            ))
+
+            structure = analysis.get("cluster_structure", {})
+
+            structure_data = [
+                ["Metric", "Value"],
+
+                ["Cluster Accounts",
+                 structure.get("cluster_account_count", 0)],
+
+                ["Internal Transactions",
+                 structure.get("internal_transaction_count", 0)],
+
+                ["External Transactions",
+                 structure.get("external_transaction_count", 0)],
+
+                ["Internal Transaction Amount",
+                 structure.get("internal_transaction_amount", 0)],
+
+                ["External Transaction Amount",
+                 structure.get("external_transaction_amount", 0)],
+
+                ["Directed Cycles",
+                 structure.get("directed_cycle_count", 0)]
+            ]
+
+            story.append(self.create_table(
+                structure_data,
+                widths=[85 * mm, 70 * mm]
+            ))
+
+            story.append(Spacer(1, 10))
+
+            story.append(Paragraph(
+                "Cluster Member Behaviour",
+                self.styles["Heading3"]
+            ))
+
+            member_data = [[
+                "Account",
+                "Incoming",
+                "Outgoing",
+                "Unique Senders",
+                "Unique Receivers",
+                "Role"
+            ]]
+
+            if not accounts.empty:
+
+                for _, row in accounts.iterrows():
+
+                    member_data.append([
+                        str(row.get("account_id", "")),
+                        str(row.get("incoming_transactions", 0)),
+                        str(row.get("outgoing_transactions", 0)),
+                        str(row.get("unique_senders", 0)),
+                        str(row.get("unique_receivers", 0)),
+                        str(row.get("account_role", "UNKNOWN"))
+                    ])
+
+            story.append(self.create_table(
+                member_data,
+                widths=[
+                    25 * mm,
+                    24 * mm,
+                    24 * mm,
+                    29 * mm,
+                    31 * mm,
+                    25 * mm
+                ]
+            ))
+
+            story.append(Spacer(1, 10))
+
+            story.append(Paragraph(
+                "Repeated Outgoing Transaction Amounts",
+                self.styles["Heading3"]
+            ))
+
+            if not accounts.empty:
+
+                for _, row in accounts.iterrows():
+
+                    repeated = row.get(
+                        "repeated_outgoing_amounts", {}
+                    )
+
+                    if isinstance(repeated, str):
+
+                        try:
+                            repeated = ast.literal_eval(repeated)
+                        except (ValueError, SyntaxError):
+                            repeated = {}
+
+                    if isinstance(repeated, dict) and repeated:
+
+                        description = ", ".join(
+                            f"{amount}: {count} transactions"
+                            for amount, count in repeated.items()
+                        )
+
+                        story.append(Paragraph(
+                            f"Account {row['account_id']}: "
+                            f"{description}",
+                            self.styles["BodyCustom"]
+                        ))
+
+            story.append(Paragraph(
+                analysis.get("interpretation", ""),
+                self.styles["BodyCustom"]
+            ))
 
     # --------------------------------------------------
     # INVESTIGATION FINDINGS
@@ -570,27 +658,33 @@ class InvestigationReportGenerator:
             self.styles["SectionHeading"]
         ))
 
+        stats = self.network_data["connected_account_statistics"]
+
+        patterns = self.network_data["transaction_patterns"]
+
+        flow = self.network_data["transaction_flow"]
+
         findings = [
 
-            "The investigated account 1052 was not flagged by either "
-            "Random Forest or XGBoost.",
+            f"The investigated account was {self.account_id}.",
 
-            "The account had 47 connected accounts in the investigated "
-            "transaction network.",
+            f"The account had "
+            f"{stats.get('total_connected_accounts', 0)} connected accounts.",
 
-            "Six connected accounts were flagged by both models.",
+            f"Forward transaction paths identified: "
+            f"{flow.get('forward_paths', 0)}.",
 
-            "One connected suspicious cluster was identified, containing "
-            "accounts 9982, 19992 and 19999.",
+            f"Backward transaction paths identified: "
+            f"{flow.get('backward_paths', 0)}.",
 
-            "The cluster contained two internal transactions and "
-            "705 external transactions.",
+            f"Fan-in detection: "
+            f"{patterns.get('fan_in_detected', False)}.",
 
-            "All three cluster accounts were assigned the heuristic "
-            "INTERMEDIATE role.",
+            f"Fan-out detection: "
+            f"{patterns.get('fan_out_detected', False)}.",
 
-            "No directed cycles were identified within the cluster's "
-            "internal transaction structure."
+            f"Connected suspicious clusters identified: "
+            f"{len(self.cluster_summary.get('clusters', [])) if self.cluster_summary else 0}."
 
         ]
 
@@ -600,6 +694,20 @@ class InvestigationReportGenerator:
                 f"&bull; {finding}",
                 self.styles["BodyCustom"]
             ))
+
+        if self.cluster_summary:
+
+            isolated = self.cluster_summary.get(
+                "isolated_suspicious_accounts", []
+            )
+
+            if isolated:
+
+                story.append(Paragraph(
+                    "&bull; Isolated suspicious accounts: "
+                    + ", ".join(map(str, isolated)),
+                    self.styles["BodyCustom"]
+                ))
 
     # --------------------------------------------------
     # LIMITATIONS AND DISCLAIMER
@@ -614,7 +722,7 @@ class InvestigationReportGenerator:
 
         limitations = [
 
-            "The analysis uses synthetic AMLSim transaction data.",
+            "The analysis uses synthetic IBM AMLSim transaction data.",
 
             "Model predictions and structural patterns are indicators "
             "for further investigation, not proof of money-mule activity.",
@@ -628,9 +736,11 @@ class InvestigationReportGenerator:
             "Repeated transaction amounts may reflect synthetic dataset "
             "generation patterns.",
 
-            "Transaction amounts are observed values and do not establish "
-            "the provenance or conservation of funds."
+            "Transaction amounts do not establish the provenance or "
+            "conservation of funds.",
 
+            "Cluster analysis is limited to the connected accounts "
+            "assessed in the current investigation."
         ]
 
         for limitation in limitations:
@@ -660,9 +770,7 @@ class InvestigationReportGenerator:
 
         canvas.setFont("Helvetica", 8)
 
-        canvas.setFillColor(
-            colors.HexColor("#718096")
-        )
+        canvas.setFillColor(colors.HexColor("#718096"))
 
         canvas.drawString(
             20 * mm,
@@ -689,24 +797,15 @@ class InvestigationReportGenerator:
         self.create_styles()
 
         document = SimpleDocTemplate(
-
             str(self.output_file),
-
             pagesize=A4,
-
             rightMargin=18 * mm,
-
             leftMargin=18 * mm,
-
             topMargin=18 * mm,
-
             bottomMargin=22 * mm
-
         )
 
         story = []
-
-        # Cover heading
 
         story.append(Spacer(1, 25 * mm))
 
@@ -739,20 +838,12 @@ class InvestigationReportGenerator:
 
         story.append(PageBreak())
 
-        # Report sections
-
         self.add_overview(story)
-
         self.add_model_assessment(story)
-
         self.add_explainability(story)
-
         self.add_connected_account_analysis(story)
-
         self.add_cluster_analysis(story)
-
         self.add_findings(story)
-
         self.add_limitations(story)
 
         document.build(
@@ -762,15 +853,10 @@ class InvestigationReportGenerator:
         )
 
         print("\nInvestigation report generated successfully!")
-
         print("Saved to:", self.output_file)
 
         return self.output_file
 
-
-# --------------------------------------------------
-# MAIN
-# --------------------------------------------------
 
 if __name__ == "__main__":
 
@@ -778,8 +864,6 @@ if __name__ == "__main__":
         "Enter account ID for investigation report: "
     ).strip()
 
-    generator = InvestigationReportGenerator(
-        account_id
-    )
+    generator = InvestigationReportGenerator(account_id)
 
     generator.generate_report()

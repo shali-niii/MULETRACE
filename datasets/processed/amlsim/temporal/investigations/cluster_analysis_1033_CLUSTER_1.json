@@ -1,0 +1,3612 @@
+{
+    "investigation_account_id": "1033",
+    "cluster_id": "CLUSTER_1",
+    "accounts": [
+        {
+            "account_id": "14070",
+            "incoming_transactions": 9,
+            "outgoing_transactions": 10,
+            "total_received": 1607.25,
+            "total_sent": 916.95,
+            "unique_senders": 5,
+            "unique_receivers": 5,
+            "repeated_outgoing_amounts": {
+                "165.16": 5,
+                "18.23": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "17035",
+            "incoming_transactions": 7,
+            "outgoing_transactions": 14,
+            "total_received": 2081.89,
+            "total_sent": 3898.17,
+            "unique_senders": 7,
+            "unique_receivers": 10,
+            "repeated_outgoing_amounts": {
+                "426.48": 9,
+                "11.97": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "17873",
+            "incoming_transactions": 14,
+            "outgoing_transactions": 11,
+            "total_received": 3160.58,
+            "total_sent": 3156.35,
+            "unique_senders": 10,
+            "unique_receivers": 11,
+            "repeated_outgoing_amounts": {
+                "314.2": 10
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19262",
+            "incoming_transactions": 10,
+            "outgoing_transactions": 11,
+            "total_received": 2403.12,
+            "total_sent": 769.53,
+            "unique_senders": 10,
+            "unique_receivers": 7,
+            "repeated_outgoing_amounts": {
+                "115.23": 6,
+                "15.63": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19415",
+            "incoming_transactions": 26,
+            "outgoing_transactions": 2,
+            "total_received": 3683.97,
+            "total_sent": 320.32,
+            "unique_senders": 13,
+            "unique_receivers": 2,
+            "repeated_outgoing_amounts": {
+                "160.16": 2
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19592",
+            "incoming_transactions": 24,
+            "outgoing_transactions": 1,
+            "total_received": 5050.14,
+            "total_sent": 127.16,
+            "unique_senders": 21,
+            "unique_receivers": 1,
+            "repeated_outgoing_amounts": {},
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19680",
+            "incoming_transactions": 24,
+            "outgoing_transactions": 6,
+            "total_received": 6558.48,
+            "total_sent": 297.86,
+            "unique_senders": 20,
+            "unique_receivers": 2,
+            "repeated_outgoing_amounts": {
+                "12.68": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19770",
+            "incoming_transactions": 13,
+            "outgoing_transactions": 12,
+            "total_received": 4058.83,
+            "total_sent": 2566.95,
+            "unique_senders": 13,
+            "unique_receivers": 8,
+            "repeated_outgoing_amounts": {
+                "319.16": 8
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19842",
+            "incoming_transactions": 37,
+            "outgoing_transactions": 13,
+            "total_received": 8661.74,
+            "total_sent": 3981.25,
+            "unique_senders": 33,
+            "unique_receivers": 13,
+            "repeated_outgoing_amounts": {
+                "306.25": 13
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19919",
+            "incoming_transactions": 29,
+            "outgoing_transactions": 24,
+            "total_received": 7776.21,
+            "total_sent": 6109.06,
+            "unique_senders": 29,
+            "unique_receivers": 19,
+            "repeated_outgoing_amounts": {
+                "320.77": 19
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19979",
+            "incoming_transactions": 101,
+            "outgoing_transactions": 105,
+            "total_received": 22875.26,
+            "total_sent": 32950.38,
+            "unique_senders": 87,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "329.35": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19980",
+            "incoming_transactions": 68,
+            "outgoing_transactions": 105,
+            "total_received": 17812.13,
+            "total_sent": 21662.7,
+            "unique_senders": 68,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "216.44": 100,
+                "3.74": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19987",
+            "incoming_transactions": 105,
+            "outgoing_transactions": 110,
+            "total_received": 29812.45,
+            "total_sent": 30854.48,
+            "unique_senders": 102,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "307.79": 100,
+                "11.38": 5,
+                "4.12": 2
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19988",
+            "incoming_transactions": 101,
+            "outgoing_transactions": 102,
+            "total_received": 30012.34,
+            "total_sent": 39311.92,
+            "unique_senders": 101,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "393.04": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19989",
+            "incoming_transactions": 88,
+            "outgoing_transactions": 105,
+            "total_received": 24009.71,
+            "total_sent": 37484.51,
+            "unique_senders": 88,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "374.64": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19994",
+            "incoming_transactions": 116,
+            "outgoing_transactions": 100,
+            "total_received": 34120.77,
+            "total_sent": 28417.0,
+            "unique_senders": 116,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "284.17": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19996",
+            "incoming_transactions": 104,
+            "outgoing_transactions": 100,
+            "total_received": 28763.05,
+            "total_sent": 21480.0,
+            "unique_senders": 104,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "214.8": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19997",
+            "incoming_transactions": 111,
+            "outgoing_transactions": 102,
+            "total_received": 29943.89,
+            "total_sent": 27914.97,
+            "unique_senders": 106,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "279.08": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19998",
+            "incoming_transactions": 159,
+            "outgoing_transactions": 203,
+            "total_received": 45431.74,
+            "total_sent": 52411.04,
+            "unique_senders": 152,
+            "unique_receivers": 201,
+            "repeated_outgoing_amounts": {
+                "261.79": 200,
+                "17.68": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19999",
+            "incoming_transactions": 143,
+            "outgoing_transactions": 200,
+            "total_received": 36369.84,
+            "total_sent": 70082.0,
+            "unique_senders": 133,
+            "unique_receivers": 200,
+            "repeated_outgoing_amounts": {
+                "350.41": 200
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "2231",
+            "incoming_transactions": 14,
+            "outgoing_transactions": 4,
+            "total_received": 1983.14,
+            "total_sent": 598.64,
+            "unique_senders": 6,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "149.66": 4
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "5023",
+            "incoming_transactions": 19,
+            "outgoing_transactions": 6,
+            "total_received": 2479.28,
+            "total_sent": 2730.42,
+            "unique_senders": 10,
+            "unique_receivers": 6,
+            "repeated_outgoing_amounts": {
+                "455.07": 6
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "6464",
+            "incoming_transactions": 7,
+            "outgoing_transactions": 12,
+            "total_received": 1803.61,
+            "total_sent": 1788.16,
+            "unique_senders": 7,
+            "unique_receivers": 7,
+            "repeated_outgoing_amounts": {
+                "252.89": 7
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "7255",
+            "incoming_transactions": 10,
+            "outgoing_transactions": 9,
+            "total_received": 1990.23,
+            "total_sent": 1138.05,
+            "unique_senders": 6,
+            "unique_receivers": 9,
+            "repeated_outgoing_amounts": {
+                "126.45": 9
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "8390",
+            "incoming_transactions": 6,
+            "outgoing_transactions": 16,
+            "total_received": 1784.07,
+            "total_sent": 1146.01,
+            "unique_senders": 6,
+            "unique_receivers": 11,
+            "repeated_outgoing_amounts": {
+                "102.76": 11
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9246",
+            "incoming_transactions": 20,
+            "outgoing_transactions": 9,
+            "total_received": 3795.8,
+            "total_sent": 1253.08,
+            "unique_senders": 14,
+            "unique_receivers": 8,
+            "repeated_outgoing_amounts": {
+                "173.6": 7,
+                "18.94": 2
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9372",
+            "incoming_transactions": 18,
+            "outgoing_transactions": 17,
+            "total_received": 4004.32,
+            "total_sent": 1933.92,
+            "unique_senders": 14,
+            "unique_receivers": 17,
+            "repeated_outgoing_amounts": {
+                "113.76": 17
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9407",
+            "incoming_transactions": 14,
+            "outgoing_transactions": 13,
+            "total_received": 4150.2,
+            "total_sent": 1096.28,
+            "unique_senders": 14,
+            "unique_receivers": 8,
+            "repeated_outgoing_amounts": {
+                "130.36": 8,
+                "10.68": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9496",
+            "incoming_transactions": 17,
+            "outgoing_transactions": 25,
+            "total_received": 3349.93,
+            "total_sent": 2207.15,
+            "unique_senders": 13,
+            "unique_receivers": 21,
+            "repeated_outgoing_amounts": {
+                "107.48": 20,
+                "11.51": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9505",
+            "incoming_transactions": 17,
+            "outgoing_transactions": 20,
+            "total_received": 5371.09,
+            "total_sent": 3271.6,
+            "unique_senders": 17,
+            "unique_receivers": 20,
+            "repeated_outgoing_amounts": {
+                "163.58": 20
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9524",
+            "incoming_transactions": 20,
+            "outgoing_transactions": 21,
+            "total_received": 3679.01,
+            "total_sent": 3232.11,
+            "unique_senders": 16,
+            "unique_receivers": 21,
+            "repeated_outgoing_amounts": {
+                "153.91": 21
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9566",
+            "incoming_transactions": 28,
+            "outgoing_transactions": 20,
+            "total_received": 4471.35,
+            "total_sent": 3565.0,
+            "unique_senders": 16,
+            "unique_receivers": 20,
+            "repeated_outgoing_amounts": {
+                "178.25": 20
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9694",
+            "incoming_transactions": 18,
+            "outgoing_transactions": 5,
+            "total_received": 3407.76,
+            "total_sent": 669.22,
+            "unique_senders": 14,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "211.86": 3,
+                "16.82": 2
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9749",
+            "incoming_transactions": 24,
+            "outgoing_transactions": 9,
+            "total_received": 4980.61,
+            "total_sent": 802.63,
+            "unique_senders": 20,
+            "unique_receivers": 5,
+            "repeated_outgoing_amounts": {
+                "254.83": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9876",
+            "incoming_transactions": 32,
+            "outgoing_transactions": 9,
+            "total_received": 9353.45,
+            "total_sent": 1431.2,
+            "unique_senders": 32,
+            "unique_receivers": 5,
+            "repeated_outgoing_amounts": {
+                "353.05": 4
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9910",
+            "incoming_transactions": 41,
+            "outgoing_transactions": 6,
+            "total_received": 11513.57,
+            "total_sent": 1196.25,
+            "unique_senders": 37,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "386.7": 3,
+                "12.05": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9917",
+            "incoming_transactions": 30,
+            "outgoing_transactions": 4,
+            "total_received": 7019.84,
+            "total_sent": 818.34,
+            "unique_senders": 30,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "266.32": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9940",
+            "incoming_transactions": 43,
+            "outgoing_transactions": 5,
+            "total_received": 11834.15,
+            "total_sent": 1837.7,
+            "unique_senders": 43,
+            "unique_receivers": 5,
+            "repeated_outgoing_amounts": {
+                "367.54": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9943",
+            "incoming_transactions": 38,
+            "outgoing_transactions": 8,
+            "total_received": 9449.85,
+            "total_sent": 2480.64,
+            "unique_senders": 37,
+            "unique_receivers": 8,
+            "repeated_outgoing_amounts": {
+                "310.08": 8
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9978",
+            "incoming_transactions": 59,
+            "outgoing_transactions": 101,
+            "total_received": 17984.42,
+            "total_sent": 35771.17,
+            "unique_senders": 59,
+            "unique_receivers": 101,
+            "repeated_outgoing_amounts": {
+                "354.17": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9982",
+            "incoming_transactions": 57,
+            "outgoing_transactions": 102,
+            "total_received": 18391.13,
+            "total_sent": 38724.67,
+            "unique_senders": 57,
+            "unique_receivers": 101,
+            "repeated_outgoing_amounts": {
+                "383.22": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9985",
+            "incoming_transactions": 107,
+            "outgoing_transactions": 110,
+            "total_received": 32082.95,
+            "total_sent": 34096.69,
+            "unique_senders": 107,
+            "unique_receivers": 102,
+            "repeated_outgoing_amounts": {
+                "337.29": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9989",
+            "incoming_transactions": 128,
+            "outgoing_transactions": 104,
+            "total_received": 37032.06,
+            "total_sent": 25543.12,
+            "unique_senders": 127,
+            "unique_receivers": 102,
+            "repeated_outgoing_amounts": {
+                "252.35": 101,
+                "18.59": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9994",
+            "incoming_transactions": 116,
+            "outgoing_transactions": 102,
+            "total_received": 29901.23,
+            "total_sent": 38073.63,
+            "unique_senders": 116,
+            "unique_receivers": 101,
+            "repeated_outgoing_amounts": {
+                "376.92": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9995",
+            "incoming_transactions": 123,
+            "outgoing_transactions": 106,
+            "total_received": 35176.65,
+            "total_sent": 39845.79,
+            "unique_senders": 123,
+            "unique_receivers": 101,
+            "repeated_outgoing_amounts": {
+                "394.35": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9996",
+            "incoming_transactions": 124,
+            "outgoing_transactions": 106,
+            "total_received": 34747.52,
+            "total_sent": 34917.48,
+            "unique_senders": 124,
+            "unique_receivers": 102,
+            "repeated_outgoing_amounts": {
+                "344.98": 101,
+                "14.9": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9997",
+            "incoming_transactions": 116,
+            "outgoing_transactions": 102,
+            "total_received": 32279.93,
+            "total_sent": 26363.72,
+            "unique_senders": 116,
+            "unique_receivers": 102,
+            "repeated_outgoing_amounts": {
+                "260.85": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9998",
+            "incoming_transactions": 173,
+            "outgoing_transactions": 202,
+            "total_received": 51397.4,
+            "total_sent": 65405.58,
+            "unique_senders": 173,
+            "unique_receivers": 202,
+            "repeated_outgoing_amounts": {
+                "323.79": 202
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9999",
+            "incoming_transactions": 162,
+            "outgoing_transactions": 209,
+            "total_received": 46602.91,
+            "total_sent": 64221.08,
+            "unique_senders": 158,
+            "unique_receivers": 203,
+            "repeated_outgoing_amounts": {
+                "317.64": 202,
+                "10.48": 5
+            },
+            "account_role": "INTERMEDIATE"
+        }
+    ],
+    "cluster_structure": {
+        "cluster_account_count": 49,
+        "internal_transaction_count": 112,
+        "external_transaction_count": 5444,
+        "internal_transaction_amount": 30713.39,
+        "external_transaction_amount": 1535656.0,
+        "directed_cycle_count": 241,
+        "directed_cycles": [
+            [
+                "9566"
+            ],
+            [
+                "9998"
+            ],
+            [
+                "19998"
+            ],
+            [
+                "19980"
+            ],
+            [
+                "19987"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "9995",
+                "19987",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19998",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19987",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19980",
+                "19994",
+                "19988",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19998",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9995",
+                "19987",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19988",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9996",
+                "19998",
+                "9995",
+                "19987",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "19994",
+                "19988",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19998",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19988",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19994",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9997",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "19994",
+                "19988",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9407",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9978",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9989",
+                "19997"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19987",
+                "19999",
+                "9999",
+                "9998",
+                "9985"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19997",
+                "9989"
+            ],
+            [
+                "19989",
+                "19996",
+                "9566",
+                "19997"
+            ],
+            [
+                "19998",
+                "9995",
+                "19987"
+            ],
+            [
+                "19999",
+                "19988"
+            ],
+            [
+                "19999",
+                "19994",
+                "19988"
+            ],
+            [
+                "19988",
+                "19994"
+            ],
+            [
+                "9989",
+                "19997"
+            ],
+            [
+                "9985",
+                "9998"
+            ]
+        ]
+    },
+    "transaction_timeline": [
+        {
+            "time": 5,
+            "transaction_count": 1,
+            "total_amount": 238.41
+        },
+        {
+            "time": 6,
+            "transaction_count": 1,
+            "total_amount": 150.25
+        },
+        {
+            "time": 7,
+            "transaction_count": 3,
+            "total_amount": 829.48
+        },
+        {
+            "time": 10,
+            "transaction_count": 2,
+            "total_amount": 759.87
+        },
+        {
+            "time": 11,
+            "transaction_count": 1,
+            "total_amount": 149.66
+        },
+        {
+            "time": 12,
+            "transaction_count": 2,
+            "total_amount": 257.02
+        },
+        {
+            "time": 13,
+            "transaction_count": 5,
+            "total_amount": 1984.41
+        },
+        {
+            "time": 14,
+            "transaction_count": 1,
+            "total_amount": 264.26
+        },
+        {
+            "time": 15,
+            "transaction_count": 1,
+            "total_amount": 547.28
+        },
+        {
+            "time": 16,
+            "transaction_count": 3,
+            "total_amount": 625.53
+        },
+        {
+            "time": 17,
+            "transaction_count": 4,
+            "total_amount": 1263.11
+        },
+        {
+            "time": 18,
+            "transaction_count": 3,
+            "total_amount": 646.7
+        },
+        {
+            "time": 19,
+            "transaction_count": 3,
+            "total_amount": 1118.66
+        },
+        {
+            "time": 20,
+            "transaction_count": 6,
+            "total_amount": 2320.86
+        },
+        {
+            "time": 21,
+            "transaction_count": 14,
+            "total_amount": 4837.83
+        },
+        {
+            "time": 22,
+            "transaction_count": 2,
+            "total_amount": 286.92
+        },
+        {
+            "time": 23,
+            "transaction_count": 11,
+            "total_amount": 3923.58
+        },
+        {
+            "time": 24,
+            "transaction_count": 6,
+            "total_amount": 1773.72
+        },
+        {
+            "time": 25,
+            "transaction_count": 23,
+            "total_amount": 7568.04
+        },
+        {
+            "time": 26,
+            "transaction_count": 24,
+            "total_amount": 6814.9
+        },
+        {
+            "time": 27,
+            "transaction_count": 28,
+            "total_amount": 8185.17
+        },
+        {
+            "time": 28,
+            "transaction_count": 29,
+            "total_amount": 8701.05
+        },
+        {
+            "time": 29,
+            "transaction_count": 24,
+            "total_amount": 7714.33
+        },
+        {
+            "time": 30,
+            "transaction_count": 25,
+            "total_amount": 7978.25
+        },
+        {
+            "time": 31,
+            "transaction_count": 29,
+            "total_amount": 9111.31
+        },
+        {
+            "time": 32,
+            "transaction_count": 26,
+            "total_amount": 7785.55
+        },
+        {
+            "time": 33,
+            "transaction_count": 35,
+            "total_amount": 10414.22
+        },
+        {
+            "time": 34,
+            "transaction_count": 32,
+            "total_amount": 10333.98
+        },
+        {
+            "time": 35,
+            "transaction_count": 34,
+            "total_amount": 8891.05
+        },
+        {
+            "time": 36,
+            "transaction_count": 27,
+            "total_amount": 8479.49
+        },
+        {
+            "time": 37,
+            "transaction_count": 38,
+            "total_amount": 10370.86
+        },
+        {
+            "time": 38,
+            "transaction_count": 38,
+            "total_amount": 11674.39
+        },
+        {
+            "time": 39,
+            "transaction_count": 31,
+            "total_amount": 9637.62
+        },
+        {
+            "time": 40,
+            "transaction_count": 36,
+            "total_amount": 9901.73
+        },
+        {
+            "time": 41,
+            "transaction_count": 28,
+            "total_amount": 8095.14
+        },
+        {
+            "time": 42,
+            "transaction_count": 29,
+            "total_amount": 8597.4
+        },
+        {
+            "time": 43,
+            "transaction_count": 29,
+            "total_amount": 8859.67
+        },
+        {
+            "time": 44,
+            "transaction_count": 22,
+            "total_amount": 6725.57
+        },
+        {
+            "time": 45,
+            "transaction_count": 36,
+            "total_amount": 9841.48
+        },
+        {
+            "time": 46,
+            "transaction_count": 39,
+            "total_amount": 11829.7
+        },
+        {
+            "time": 47,
+            "transaction_count": 37,
+            "total_amount": 11844.35
+        },
+        {
+            "time": 48,
+            "transaction_count": 30,
+            "total_amount": 7978.38
+        },
+        {
+            "time": 49,
+            "transaction_count": 32,
+            "total_amount": 8979.99
+        },
+        {
+            "time": 50,
+            "transaction_count": 53,
+            "total_amount": 14390.42
+        },
+        {
+            "time": 51,
+            "transaction_count": 48,
+            "total_amount": 14178.03
+        },
+        {
+            "time": 52,
+            "transaction_count": 42,
+            "total_amount": 12349.49
+        },
+        {
+            "time": 53,
+            "transaction_count": 46,
+            "total_amount": 11797.44
+        },
+        {
+            "time": 54,
+            "transaction_count": 53,
+            "total_amount": 13423.43
+        },
+        {
+            "time": 55,
+            "transaction_count": 55,
+            "total_amount": 16437.95
+        },
+        {
+            "time": 56,
+            "transaction_count": 43,
+            "total_amount": 12972.09
+        },
+        {
+            "time": 57,
+            "transaction_count": 55,
+            "total_amount": 16957.54
+        },
+        {
+            "time": 58,
+            "transaction_count": 56,
+            "total_amount": 14570.31
+        },
+        {
+            "time": 59,
+            "transaction_count": 47,
+            "total_amount": 13957.34
+        },
+        {
+            "time": 60,
+            "transaction_count": 47,
+            "total_amount": 14050.77
+        },
+        {
+            "time": 61,
+            "transaction_count": 56,
+            "total_amount": 14663.67
+        },
+        {
+            "time": 62,
+            "transaction_count": 46,
+            "total_amount": 13628.66
+        },
+        {
+            "time": 63,
+            "transaction_count": 56,
+            "total_amount": 16227.34
+        },
+        {
+            "time": 64,
+            "transaction_count": 51,
+            "total_amount": 14140.14
+        },
+        {
+            "time": 65,
+            "transaction_count": 57,
+            "total_amount": 15168.82
+        },
+        {
+            "time": 66,
+            "transaction_count": 48,
+            "total_amount": 14093.37
+        },
+        {
+            "time": 67,
+            "transaction_count": 55,
+            "total_amount": 16836.06
+        },
+        {
+            "time": 68,
+            "transaction_count": 54,
+            "total_amount": 15308.89
+        },
+        {
+            "time": 69,
+            "transaction_count": 51,
+            "total_amount": 16677.51
+        },
+        {
+            "time": 70,
+            "transaction_count": 59,
+            "total_amount": 16980.01
+        },
+        {
+            "time": 71,
+            "transaction_count": 57,
+            "total_amount": 16085.21
+        },
+        {
+            "time": 72,
+            "transaction_count": 50,
+            "total_amount": 13696.99
+        },
+        {
+            "time": 73,
+            "transaction_count": 54,
+            "total_amount": 14286.53
+        },
+        {
+            "time": 74,
+            "transaction_count": 53,
+            "total_amount": 15924.01
+        },
+        {
+            "time": 75,
+            "transaction_count": 66,
+            "total_amount": 14390.3
+        },
+        {
+            "time": 76,
+            "transaction_count": 44,
+            "total_amount": 13315.32
+        },
+        {
+            "time": 77,
+            "transaction_count": 46,
+            "total_amount": 13218.71
+        },
+        {
+            "time": 78,
+            "transaction_count": 49,
+            "total_amount": 13904.84
+        },
+        {
+            "time": 79,
+            "transaction_count": 51,
+            "total_amount": 15764.5
+        },
+        {
+            "time": 80,
+            "transaction_count": 54,
+            "total_amount": 13914.26
+        },
+        {
+            "time": 81,
+            "transaction_count": 57,
+            "total_amount": 16215.6
+        },
+        {
+            "time": 82,
+            "transaction_count": 61,
+            "total_amount": 17416.7
+        },
+        {
+            "time": 83,
+            "transaction_count": 55,
+            "total_amount": 14146.9
+        },
+        {
+            "time": 84,
+            "transaction_count": 57,
+            "total_amount": 13213.48
+        },
+        {
+            "time": 85,
+            "transaction_count": 52,
+            "total_amount": 13784.29
+        },
+        {
+            "time": 86,
+            "transaction_count": 57,
+            "total_amount": 13538.28
+        },
+        {
+            "time": 87,
+            "transaction_count": 55,
+            "total_amount": 14787.29
+        },
+        {
+            "time": 88,
+            "transaction_count": 51,
+            "total_amount": 16151.51
+        },
+        {
+            "time": 89,
+            "transaction_count": 52,
+            "total_amount": 14196.51
+        },
+        {
+            "time": 90,
+            "transaction_count": 45,
+            "total_amount": 13603.41
+        },
+        {
+            "time": 91,
+            "transaction_count": 61,
+            "total_amount": 15911.61
+        },
+        {
+            "time": 92,
+            "transaction_count": 57,
+            "total_amount": 14179.27
+        },
+        {
+            "time": 93,
+            "transaction_count": 69,
+            "total_amount": 21712.09
+        },
+        {
+            "time": 94,
+            "transaction_count": 69,
+            "total_amount": 18828.08
+        },
+        {
+            "time": 95,
+            "transaction_count": 66,
+            "total_amount": 19582.85
+        },
+        {
+            "time": 96,
+            "transaction_count": 62,
+            "total_amount": 17066.06
+        },
+        {
+            "time": 97,
+            "transaction_count": 67,
+            "total_amount": 17411.26
+        },
+        {
+            "time": 98,
+            "transaction_count": 60,
+            "total_amount": 16134.78
+        },
+        {
+            "time": 99,
+            "transaction_count": 64,
+            "total_amount": 17380.09
+        },
+        {
+            "time": 100,
+            "transaction_count": 65,
+            "total_amount": 14038.33
+        },
+        {
+            "time": 101,
+            "transaction_count": 60,
+            "total_amount": 17181.04
+        },
+        {
+            "time": 102,
+            "transaction_count": 68,
+            "total_amount": 18637.58
+        },
+        {
+            "time": 103,
+            "transaction_count": 65,
+            "total_amount": 15889.35
+        },
+        {
+            "time": 104,
+            "transaction_count": 54,
+            "total_amount": 13438.09
+        },
+        {
+            "time": 105,
+            "transaction_count": 56,
+            "total_amount": 16225.47
+        },
+        {
+            "time": 106,
+            "transaction_count": 56,
+            "total_amount": 15681.39
+        },
+        {
+            "time": 107,
+            "transaction_count": 59,
+            "total_amount": 18505.01
+        },
+        {
+            "time": 108,
+            "transaction_count": 50,
+            "total_amount": 14513.12
+        },
+        {
+            "time": 109,
+            "transaction_count": 53,
+            "total_amount": 16089.6
+        },
+        {
+            "time": 110,
+            "transaction_count": 54,
+            "total_amount": 16189.59
+        },
+        {
+            "time": 111,
+            "transaction_count": 53,
+            "total_amount": 15693.91
+        },
+        {
+            "time": 112,
+            "transaction_count": 70,
+            "total_amount": 18389.98
+        },
+        {
+            "time": 113,
+            "transaction_count": 56,
+            "total_amount": 16046.54
+        },
+        {
+            "time": 114,
+            "transaction_count": 51,
+            "total_amount": 13226.45
+        },
+        {
+            "time": 115,
+            "transaction_count": 50,
+            "total_amount": 15074.35
+        },
+        {
+            "time": 116,
+            "transaction_count": 47,
+            "total_amount": 12867.24
+        },
+        {
+            "time": 117,
+            "transaction_count": 45,
+            "total_amount": 12442.45
+        },
+        {
+            "time": 118,
+            "transaction_count": 56,
+            "total_amount": 15236.53
+        },
+        {
+            "time": 119,
+            "transaction_count": 45,
+            "total_amount": 13715.4
+        },
+        {
+            "time": 120,
+            "transaction_count": 51,
+            "total_amount": 15401.49
+        },
+        {
+            "time": 121,
+            "transaction_count": 53,
+            "total_amount": 15977.39
+        },
+        {
+            "time": 122,
+            "transaction_count": 45,
+            "total_amount": 12327.06
+        },
+        {
+            "time": 123,
+            "transaction_count": 53,
+            "total_amount": 13609.48
+        },
+        {
+            "time": 124,
+            "transaction_count": 42,
+            "total_amount": 11667.86
+        },
+        {
+            "time": 125,
+            "transaction_count": 45,
+            "total_amount": 12849.89
+        },
+        {
+            "time": 126,
+            "transaction_count": 27,
+            "total_amount": 7720.75
+        },
+        {
+            "time": 127,
+            "transaction_count": 29,
+            "total_amount": 9590.98
+        },
+        {
+            "time": 128,
+            "transaction_count": 31,
+            "total_amount": 7826.73
+        },
+        {
+            "time": 129,
+            "transaction_count": 32,
+            "total_amount": 8942.97
+        },
+        {
+            "time": 130,
+            "transaction_count": 30,
+            "total_amount": 9020.13
+        },
+        {
+            "time": 131,
+            "transaction_count": 32,
+            "total_amount": 8649.34
+        },
+        {
+            "time": 132,
+            "transaction_count": 28,
+            "total_amount": 7826.96
+        },
+        {
+            "time": 133,
+            "transaction_count": 26,
+            "total_amount": 6686.21
+        },
+        {
+            "time": 134,
+            "transaction_count": 29,
+            "total_amount": 8964.1
+        },
+        {
+            "time": 135,
+            "transaction_count": 23,
+            "total_amount": 6697.72
+        },
+        {
+            "time": 136,
+            "transaction_count": 24,
+            "total_amount": 6687.24
+        },
+        {
+            "time": 137,
+            "transaction_count": 24,
+            "total_amount": 6765.87
+        },
+        {
+            "time": 138,
+            "transaction_count": 32,
+            "total_amount": 9232.59
+        },
+        {
+            "time": 139,
+            "transaction_count": 39,
+            "total_amount": 8728.72
+        },
+        {
+            "time": 140,
+            "transaction_count": 26,
+            "total_amount": 7525.71
+        },
+        {
+            "time": 141,
+            "transaction_count": 28,
+            "total_amount": 7581.07
+        },
+        {
+            "time": 142,
+            "transaction_count": 23,
+            "total_amount": 6023.08
+        },
+        {
+            "time": 143,
+            "transaction_count": 19,
+            "total_amount": 5304.17
+        },
+        {
+            "time": 144,
+            "transaction_count": 19,
+            "total_amount": 5227.15
+        },
+        {
+            "time": 145,
+            "transaction_count": 17,
+            "total_amount": 4768.25
+        },
+        {
+            "time": 146,
+            "transaction_count": 18,
+            "total_amount": 5119.11
+        },
+        {
+            "time": 147,
+            "transaction_count": 15,
+            "total_amount": 4850.39
+        },
+        {
+            "time": 148,
+            "transaction_count": 18,
+            "total_amount": 5035.71
+        },
+        {
+            "time": 149,
+            "transaction_count": 16,
+            "total_amount": 3818.67
+        }
+    ],
+    "interpretation": "This analysis describes observed transaction behaviour among cluster members and their external counterparties. Account roles are heuristic descriptions, not confirmed criminal roles."
+}

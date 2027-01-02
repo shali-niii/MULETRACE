@@ -1,0 +1,18 @@
+feature,data_type,missing_values,unique_values,role
+nodeid,int64,0,20000,Identifier - exclude
+isFraud,int64,0,2,Target - not an input feature
+init_balance,float64,0,15638,Candidate model feature
+fraudStep,int64,0,134,Label-derived - exclude initially
+out_degree,float64,0,46,Candidate model feature
+unique_receivers,float64,0,39,Candidate model feature
+total_outgoing,float64,0,18455,Candidate model feature
+avg_outgoing,float64,0,14564,Candidate model feature
+max_outgoing,float64,0,13785,Candidate model feature
+in_degree,float64,0,103,Candidate model feature
+unique_senders,float64,0,100,Candidate model feature
+total_incoming,float64,0,19142,Candidate model feature
+avg_incoming,float64,0,19134,Candidate model feature
+max_incoming,float64,0,7336,Candidate model feature
+total_transactions,float64,0,112,Candidate model feature
+net_flow,float64,0,19793,Candidate model feature
+total_amount,float64,0,19709,Candidate model feature

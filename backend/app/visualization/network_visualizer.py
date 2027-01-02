@@ -1,3 +1,4 @@
+import json
 import pandas as pd
 import networkx as nx
 
@@ -15,23 +16,29 @@ class NetworkVisualizer:
         # FILE PATHS
         # --------------------------------------------------
 
-        self.graph_path = Path(
-            "datasets/processed/amlsim/amlsim_graph.graphml"
+        self.base_dir = Path(__file__).resolve().parents[3]
+
+        self.graph_path = (
+            self.base_dir
+            / "datasets/processed/amlsim/amlsim_graph.graphml"
         )
 
-        self.risk_path = Path(
-            "datasets/processed/amlsim/temporal/investigations/"
-            "connected_account_risk_assessment.csv"
+        self.investigation_dir = (
+            self.base_dir
+            / "datasets/processed/amlsim/temporal/investigations"
         )
 
-        self.cluster_path = Path(
-            "datasets/processed/amlsim/temporal/investigations/"
-            "suspicious_cluster_membership.csv"
+        self.risk_path = (
+            self.investigation_dir
+            / "connected_account_risk_assessment.csv"
         )
 
-        self.output_dir = Path(
-            "datasets/processed/amlsim/temporal/investigations"
+        self.cluster_path = (
+            self.investigation_dir
+            / "suspicious_cluster_membership.csv"
         )
+
+        self.output_dir = self.investigation_dir
 
         self.output_dir.mkdir(
             parents=True,
@@ -40,26 +47,111 @@ class NetworkVisualizer:
 
         print("\nInitializing MULETRACE Intelligence Network...")
 
-        # Load transaction graph
-        self.graph = nx.read_graphml(
-            self.graph_path
-        )
+        # --------------------------------------------------
+        # LOAD TRANSACTION GRAPH
+        # --------------------------------------------------
 
-        # Load model risk predictions
+        if not self.graph_path.exists():
+            raise FileNotFoundError(
+                f"Graph file not found: {self.graph_path}"
+            )
+
+        self.graph = nx.read_graphml(self.graph_path)
+
+        # --------------------------------------------------
+        # LOAD MODEL RISK PREDICTIONS
+        # --------------------------------------------------
+
+        if not self.risk_path.exists():
+            raise FileNotFoundError(
+                f"Risk assessment file not found: {self.risk_path}"
+            )
+
         self.risk_data = pd.read_csv(
             self.risk_path,
             dtype={"account_id": str}
         )
 
-        self.risk_lookup = self.risk_data.set_index(
-            "account_id"
-        ).to_dict(orient="index")
+        if not self.risk_data.empty:
 
-        # Load suspicious clusters
-        self.cluster_data = pd.read_csv(
-            self.cluster_path,
-            dtype={"account_id": str}
+            required_risk_columns = {
+                "account_id",
+                "rf_classification",
+                "xgb_classification",
+                "rf_risk_probability",
+                "xgb_risk_probability"
+            }
+
+            missing_columns = (
+                required_risk_columns - set(self.risk_data.columns)
+            )
+
+            if missing_columns:
+                raise ValueError(
+                    f"Missing columns in risk CSV: {missing_columns}"
+                )
+
+            self.risk_data["account_id"] = (
+                self.risk_data["account_id"].astype(str)
+            )
+
+        self.risk_lookup = (
+            self.risk_data.set_index("account_id").to_dict(
+                orient="index"
+            )
+            if not self.risk_data.empty
+            else {}
         )
+
+        # --------------------------------------------------
+        # LOAD SUSPICIOUS CLUSTERS SAFELY
+        # --------------------------------------------------
+
+        try:
+
+            self.cluster_data = pd.read_csv(
+                self.cluster_path,
+                dtype={"account_id": str}
+            )
+
+        except (pd.errors.EmptyDataError, FileNotFoundError):
+
+            print("No suspicious cluster memberships found.")
+
+            self.cluster_data = pd.DataFrame(
+                columns=["account_id", "cluster_id"]
+            )
+
+        # Handle an empty CSV that contains no column headers
+        if self.cluster_data.empty and len(
+            self.cluster_data.columns
+        ) == 0:
+
+            self.cluster_data = pd.DataFrame(
+                columns=["account_id", "cluster_id"]
+            )
+
+        # Validate cluster columns
+        if not self.cluster_data.empty:
+
+            required_cluster_columns = {
+                "account_id",
+                "cluster_id"
+            }
+
+            missing_columns = (
+                required_cluster_columns
+                - set(self.cluster_data.columns)
+            )
+
+            if missing_columns:
+                raise ValueError(
+                    f"Missing columns in cluster CSV: {missing_columns}"
+                )
+
+            self.cluster_data["account_id"] = (
+                self.cluster_data["account_id"].astype(str)
+            )
 
         self.cluster_lookup = dict(
             zip(
@@ -68,10 +160,44 @@ class NetworkVisualizer:
             )
         )
 
-        print("Graph loaded:", self.graph.number_of_nodes(), "accounts")
-        print("Transactions loaded:", self.graph.number_of_edges())
-        print("Risk-assessed accounts:", len(self.risk_data))
-        print("Cluster members:", len(self.cluster_lookup))
+        print(
+            "Graph loaded:",
+            self.graph.number_of_nodes(),
+            "accounts"
+        )
+
+        print(
+            "Transactions loaded:",
+            self.graph.number_of_edges()
+        )
+
+        print(
+            "Risk-assessed accounts:",
+            len(self.risk_data)
+        )
+
+        print(
+            "Cluster members:",
+            len(self.cluster_lookup)
+        )
+
+    # --------------------------------------------------
+    # TRANSACTION AMOUNT HELPER
+    # --------------------------------------------------
+
+    @staticmethod
+    def get_transaction_amount(data):
+
+        amount = data.get(
+            "amount",
+            data.get("value", 0)
+        )
+
+        try:
+            return float(amount)
+
+        except (TypeError, ValueError):
+            return 0.0
 
     # --------------------------------------------------
     # NODE COLOUR
@@ -163,12 +289,12 @@ class NetworkVisualizer:
         )
 
         total_received = sum(
-            float(data.get("amount", 0))
+            self.get_transaction_amount(data)
             for _, _, _, data in incoming
         )
 
         total_sent = sum(
-            float(data.get("amount", 0))
+            self.get_transaction_amount(data)
             for _, _, _, data in outgoing
         )
 
@@ -193,8 +319,8 @@ class NetworkVisualizer:
             information.extend([
                 "",
                 "MODEL RISK ASSESSMENT",
-                f"Random Forest: {account['rf_risk_probability']:.2%}",
-                f"XGBoost: {account['xgb_risk_probability']:.2%}",
+                f"Random Forest: {float(account['rf_risk_probability']):.2%}",
+                f"XGBoost: {float(account['xgb_risk_probability']):.2%}",
                 f"RF Classification: {account['rf_classification']}",
                 f"XGB Classification: {account['xgb_classification']}"
             ])
@@ -219,10 +345,7 @@ class NetworkVisualizer:
             key
         )
 
-        amount = data.get(
-            "amount",
-            "Unknown"
-        )
+        amount = self.get_transaction_amount(data)
 
         time = data.get(
             "time",
@@ -234,7 +357,7 @@ class NetworkVisualizer:
             f"From: {source}\n"
             f"To: {target}\n"
             f"Transaction ID: {transaction_id}\n"
-            f"Amount: {amount}\n"
+            f"Amount: {amount:,.2f}\n"
             f"Time: {time}"
         )
 
@@ -294,9 +417,9 @@ class NetworkVisualizer:
             for account_id in cluster_members
         }
 
-        # Total amount of transactions in displayed subgraph.
+        # Total transaction amount in displayed subgraph
         total_transaction_amount = sum(
-            float(data.get("amount", 0))
+            self.get_transaction_amount(data)
             for _, _, _, data in subgraph.edges(
                 keys=True,
                 data=True
@@ -348,12 +471,28 @@ class NetworkVisualizer:
             if str(node) in selected_accounts
         ]
 
+        if self.account_id not in {
+            str(node) for node in selected_nodes
+        }:
+
+            raise ValueError(
+                f"Investigated account {self.account_id} "
+                "does not exist in the transaction graph."
+            )
+
         subgraph = self.graph.subgraph(
             selected_nodes
         ).copy()
 
-        print("Selected accounts:", subgraph.number_of_nodes())
-        print("Selected transactions:", subgraph.number_of_edges())
+        print(
+            "Selected accounts:",
+            subgraph.number_of_nodes()
+        )
+
+        print(
+            "Selected transactions:",
+            subgraph.number_of_edges()
+        )
 
         # Calculate actual investigation summary
         summary = self.get_investigation_summary(
@@ -482,7 +621,7 @@ class NetworkVisualizer:
         }
 
         network.set_options(
-            __import__("json").dumps(options)
+            json.dumps(options)
         )
 
         # --------------------------------------------------
@@ -645,8 +784,6 @@ class NetworkVisualizer:
                 color: #8B9BB4;
                 letter-spacing: 1px;
             }}
-
-            /* INVESTIGATION SUMMARY */
 
             .investigation-summary {{
                 position: fixed;

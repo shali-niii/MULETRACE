@@ -1,0 +1,3 @@
+Model,Risk_Probability,Threshold,Classification
+Random Forest,0.03568981325989828,0.65,NOT FLAGGED
+XGBoost,0.040481697767972946,0.85,NOT FLAGGED

@@ -1,0 +1,1026 @@
+{
+    "cluster_id": "CLUSTER_1",
+    "accounts": [
+        {
+            "account_id": "12364",
+            "incoming_transactions": 9,
+            "outgoing_transactions": 10,
+            "total_received": 906.17,
+            "total_sent": 1053.75,
+            "unique_senders": 5,
+            "unique_receivers": 6,
+            "repeated_outgoing_amounts": {
+                "196.44": 5,
+                "14.31": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "14886",
+            "incoming_transactions": 21,
+            "outgoing_transactions": 6,
+            "total_received": 2214.91,
+            "total_sent": 3366.6,
+            "unique_senders": 8,
+            "unique_receivers": 6,
+            "repeated_outgoing_amounts": {
+                "561.1": 6
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "17948",
+            "incoming_transactions": 13,
+            "outgoing_transactions": 8,
+            "total_received": 2945.72,
+            "total_sent": 1192.92,
+            "unique_senders": 8,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "14.31": 5,
+                "373.79": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19940",
+            "incoming_transactions": 46,
+            "outgoing_transactions": 8,
+            "total_received": 10540.11,
+            "total_sent": 1001.37,
+            "unique_senders": 46,
+            "unique_receivers": 4,
+            "repeated_outgoing_amounts": {
+                "328.82": 3
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19977",
+            "incoming_transactions": 73,
+            "outgoing_transactions": 8,
+            "total_received": 20554.86,
+            "total_sent": 1372.07,
+            "unique_senders": 70,
+            "unique_receivers": 6,
+            "repeated_outgoing_amounts": {
+                "272.25": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19980",
+            "incoming_transactions": 68,
+            "outgoing_transactions": 105,
+            "total_received": 17812.13,
+            "total_sent": 21662.7,
+            "unique_senders": 68,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "216.44": 100,
+                "3.74": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19982",
+            "incoming_transactions": 82,
+            "outgoing_transactions": 100,
+            "total_received": 24073.74,
+            "total_sent": 33060.0,
+            "unique_senders": 82,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "330.6": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19988",
+            "incoming_transactions": 101,
+            "outgoing_transactions": 102,
+            "total_received": 30012.34,
+            "total_sent": 39311.92,
+            "unique_senders": 101,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "393.04": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19994",
+            "incoming_transactions": 116,
+            "outgoing_transactions": 100,
+            "total_received": 34120.77,
+            "total_sent": 28417.0,
+            "unique_senders": 116,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "284.17": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19996",
+            "incoming_transactions": 104,
+            "outgoing_transactions": 100,
+            "total_received": 28763.05,
+            "total_sent": 21480.0,
+            "unique_senders": 104,
+            "unique_receivers": 100,
+            "repeated_outgoing_amounts": {
+                "214.8": 100
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "19999",
+            "incoming_transactions": 143,
+            "outgoing_transactions": 200,
+            "total_received": 36369.84,
+            "total_sent": 70082.0,
+            "unique_senders": 133,
+            "unique_receivers": 200,
+            "repeated_outgoing_amounts": {
+                "350.41": 200
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "3307",
+            "incoming_transactions": 10,
+            "outgoing_transactions": 11,
+            "total_received": 1441.81,
+            "total_sent": 870.51,
+            "unique_senders": 6,
+            "unique_receivers": 7,
+            "repeated_outgoing_amounts": {
+                "133.16": 6,
+                "14.31": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "3373",
+            "incoming_transactions": 10,
+            "outgoing_transactions": 11,
+            "total_received": 1401.94,
+            "total_sent": 931.65,
+            "unique_senders": 6,
+            "unique_receivers": 7,
+            "repeated_outgoing_amounts": {
+                "143.35": 6,
+                "14.31": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "7143",
+            "incoming_transactions": 11,
+            "outgoing_transactions": 14,
+            "total_received": 1573.84,
+            "total_sent": 4695.75,
+            "unique_senders": 7,
+            "unique_receivers": 9,
+            "repeated_outgoing_amounts": {
+                "513.8": 9,
+                "14.31": 5
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "7489",
+            "incoming_transactions": 6,
+            "outgoing_transactions": 13,
+            "total_received": 1709.01,
+            "total_sent": 1768.05,
+            "unique_senders": 6,
+            "unique_receivers": 9,
+            "repeated_outgoing_amounts": {
+                "194.33": 9,
+                "4.77": 4
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9838",
+            "incoming_transactions": 25,
+            "outgoing_transactions": 25,
+            "total_received": 6007.63,
+            "total_sent": 6401.75,
+            "unique_senders": 25,
+            "unique_receivers": 25,
+            "repeated_outgoing_amounts": {
+                "256.07": 25
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9988",
+            "incoming_transactions": 117,
+            "outgoing_transactions": 101,
+            "total_received": 32367.84,
+            "total_sent": 34367.27,
+            "unique_senders": 117,
+            "unique_receivers": 101,
+            "repeated_outgoing_amounts": {
+                "340.27": 101
+            },
+            "account_role": "INTERMEDIATE"
+        },
+        {
+            "account_id": "9999",
+            "incoming_transactions": 162,
+            "outgoing_transactions": 209,
+            "total_received": 46602.91,
+            "total_sent": 64221.08,
+            "unique_senders": 158,
+            "unique_receivers": 203,
+            "repeated_outgoing_amounts": {
+                "317.64": 202,
+                "10.48": 5
+            },
+            "account_role": "INTERMEDIATE"
+        }
+    ],
+    "cluster_structure": {
+        "cluster_account_count": 18,
+        "internal_transaction_count": 57,
+        "external_transaction_count": 2134,
+        "internal_transaction_amount": 8178.91,
+        "external_transaction_amount": 618317.19,
+        "directed_cycle_count": 13,
+        "directed_cycles": [
+            [
+                "9988"
+            ],
+            [
+                "19980"
+            ],
+            [
+                "19982"
+            ],
+            [
+                "7143",
+                "17948",
+                "3307",
+                "12364",
+                "3373"
+            ],
+            [
+                "7143",
+                "17948",
+                "3307",
+                "12364"
+            ],
+            [
+                "7143",
+                "17948",
+                "3307",
+                "3373",
+                "12364"
+            ],
+            [
+                "7143",
+                "17948",
+                "3307",
+                "3373"
+            ],
+            [
+                "12364",
+                "3373"
+            ],
+            [
+                "19988",
+                "19982",
+                "9988",
+                "19994"
+            ],
+            [
+                "19988",
+                "19994"
+            ],
+            [
+                "19988",
+                "19999"
+            ],
+            [
+                "19988",
+                "19999",
+                "19994"
+            ],
+            [
+                "19988",
+                "19999",
+                "9999",
+                "19982",
+                "9988",
+                "19994"
+            ]
+        ]
+    },
+    "transaction_timeline": [
+        {
+            "time": 6,
+            "transaction_count": 1,
+            "total_amount": 208.89
+        },
+        {
+            "time": 7,
+            "transaction_count": 1,
+            "total_amount": 352.27
+        },
+        {
+            "time": 8,
+            "transaction_count": 1,
+            "total_amount": 102.68
+        },
+        {
+            "time": 10,
+            "transaction_count": 1,
+            "total_amount": 574.44
+        },
+        {
+            "time": 12,
+            "transaction_count": 3,
+            "total_amount": 420.75
+        },
+        {
+            "time": 13,
+            "transaction_count": 2,
+            "total_amount": 941.7
+        },
+        {
+            "time": 14,
+            "transaction_count": 1,
+            "total_amount": 264.26
+        },
+        {
+            "time": 16,
+            "transaction_count": 3,
+            "total_amount": 643.34
+        },
+        {
+            "time": 17,
+            "transaction_count": 1,
+            "total_amount": 207.1
+        },
+        {
+            "time": 18,
+            "transaction_count": 2,
+            "total_amount": 870.48
+        },
+        {
+            "time": 19,
+            "transaction_count": 2,
+            "total_amount": 668.27
+        },
+        {
+            "time": 20,
+            "transaction_count": 2,
+            "total_amount": 978.39
+        },
+        {
+            "time": 21,
+            "transaction_count": 4,
+            "total_amount": 1079.67
+        },
+        {
+            "time": 22,
+            "transaction_count": 2,
+            "total_amount": 641.97
+        },
+        {
+            "time": 23,
+            "transaction_count": 1,
+            "total_amount": 158.97
+        },
+        {
+            "time": 25,
+            "transaction_count": 4,
+            "total_amount": 1132.13
+        },
+        {
+            "time": 26,
+            "transaction_count": 6,
+            "total_amount": 1763.96
+        },
+        {
+            "time": 27,
+            "transaction_count": 8,
+            "total_amount": 2440.35
+        },
+        {
+            "time": 28,
+            "transaction_count": 8,
+            "total_amount": 2332.21
+        },
+        {
+            "time": 29,
+            "transaction_count": 6,
+            "total_amount": 1683.3
+        },
+        {
+            "time": 30,
+            "transaction_count": 8,
+            "total_amount": 2200.68
+        },
+        {
+            "time": 31,
+            "transaction_count": 8,
+            "total_amount": 3088.25
+        },
+        {
+            "time": 32,
+            "transaction_count": 9,
+            "total_amount": 1672.56
+        },
+        {
+            "time": 33,
+            "transaction_count": 8,
+            "total_amount": 2388.13
+        },
+        {
+            "time": 34,
+            "transaction_count": 12,
+            "total_amount": 3276.85
+        },
+        {
+            "time": 35,
+            "transaction_count": 11,
+            "total_amount": 2553.1
+        },
+        {
+            "time": 36,
+            "transaction_count": 8,
+            "total_amount": 2190.65
+        },
+        {
+            "time": 37,
+            "transaction_count": 11,
+            "total_amount": 2986.24
+        },
+        {
+            "time": 38,
+            "transaction_count": 19,
+            "total_amount": 5119.69
+        },
+        {
+            "time": 39,
+            "transaction_count": 11,
+            "total_amount": 3357.18
+        },
+        {
+            "time": 40,
+            "transaction_count": 9,
+            "total_amount": 3081.92
+        },
+        {
+            "time": 41,
+            "transaction_count": 9,
+            "total_amount": 2541.19
+        },
+        {
+            "time": 42,
+            "transaction_count": 7,
+            "total_amount": 2515.17
+        },
+        {
+            "time": 43,
+            "transaction_count": 10,
+            "total_amount": 2400.54
+        },
+        {
+            "time": 44,
+            "transaction_count": 16,
+            "total_amount": 4825.84
+        },
+        {
+            "time": 45,
+            "transaction_count": 9,
+            "total_amount": 2646.89
+        },
+        {
+            "time": 46,
+            "transaction_count": 16,
+            "total_amount": 3410.5
+        },
+        {
+            "time": 47,
+            "transaction_count": 11,
+            "total_amount": 3387.55
+        },
+        {
+            "time": 48,
+            "transaction_count": 12,
+            "total_amount": 1887.03
+        },
+        {
+            "time": 49,
+            "transaction_count": 8,
+            "total_amount": 2949.01
+        },
+        {
+            "time": 50,
+            "transaction_count": 19,
+            "total_amount": 6138.31
+        },
+        {
+            "time": 51,
+            "transaction_count": 27,
+            "total_amount": 7958.77
+        },
+        {
+            "time": 52,
+            "transaction_count": 22,
+            "total_amount": 6717.9
+        },
+        {
+            "time": 53,
+            "transaction_count": 22,
+            "total_amount": 6772.77
+        },
+        {
+            "time": 54,
+            "transaction_count": 22,
+            "total_amount": 5999.66
+        },
+        {
+            "time": 55,
+            "transaction_count": 18,
+            "total_amount": 5042.01
+        },
+        {
+            "time": 56,
+            "transaction_count": 18,
+            "total_amount": 5549.29
+        },
+        {
+            "time": 57,
+            "transaction_count": 19,
+            "total_amount": 5471.12
+        },
+        {
+            "time": 58,
+            "transaction_count": 19,
+            "total_amount": 5059.98
+        },
+        {
+            "time": 59,
+            "transaction_count": 21,
+            "total_amount": 5982.91
+        },
+        {
+            "time": 60,
+            "transaction_count": 20,
+            "total_amount": 5740.14
+        },
+        {
+            "time": 61,
+            "transaction_count": 25,
+            "total_amount": 6613.91
+        },
+        {
+            "time": 62,
+            "transaction_count": 17,
+            "total_amount": 5061.07
+        },
+        {
+            "time": 63,
+            "transaction_count": 29,
+            "total_amount": 6029.32
+        },
+        {
+            "time": 64,
+            "transaction_count": 20,
+            "total_amount": 5607.89
+        },
+        {
+            "time": 65,
+            "transaction_count": 19,
+            "total_amount": 4770.27
+        },
+        {
+            "time": 66,
+            "transaction_count": 24,
+            "total_amount": 6848.34
+        },
+        {
+            "time": 67,
+            "transaction_count": 19,
+            "total_amount": 5686.59
+        },
+        {
+            "time": 68,
+            "transaction_count": 27,
+            "total_amount": 7299.68
+        },
+        {
+            "time": 69,
+            "transaction_count": 21,
+            "total_amount": 5960.26
+        },
+        {
+            "time": 70,
+            "transaction_count": 24,
+            "total_amount": 7296.27
+        },
+        {
+            "time": 71,
+            "transaction_count": 27,
+            "total_amount": 6888.31
+        },
+        {
+            "time": 72,
+            "transaction_count": 16,
+            "total_amount": 4751.54
+        },
+        {
+            "time": 73,
+            "transaction_count": 19,
+            "total_amount": 5574.68
+        },
+        {
+            "time": 74,
+            "transaction_count": 23,
+            "total_amount": 7232.7
+        },
+        {
+            "time": 75,
+            "transaction_count": 28,
+            "total_amount": 6223.06
+        },
+        {
+            "time": 76,
+            "transaction_count": 20,
+            "total_amount": 5829.58
+        },
+        {
+            "time": 77,
+            "transaction_count": 15,
+            "total_amount": 5009.99
+        },
+        {
+            "time": 78,
+            "transaction_count": 26,
+            "total_amount": 6346.84
+        },
+        {
+            "time": 79,
+            "transaction_count": 21,
+            "total_amount": 6565.42
+        },
+        {
+            "time": 80,
+            "transaction_count": 21,
+            "total_amount": 5643.19
+        },
+        {
+            "time": 81,
+            "transaction_count": 20,
+            "total_amount": 6149.27
+        },
+        {
+            "time": 82,
+            "transaction_count": 26,
+            "total_amount": 7760.16
+        },
+        {
+            "time": 83,
+            "transaction_count": 17,
+            "total_amount": 4954.92
+        },
+        {
+            "time": 84,
+            "transaction_count": 18,
+            "total_amount": 5200.74
+        },
+        {
+            "time": 85,
+            "transaction_count": 18,
+            "total_amount": 4561.62
+        },
+        {
+            "time": 86,
+            "transaction_count": 20,
+            "total_amount": 6297.61
+        },
+        {
+            "time": 87,
+            "transaction_count": 26,
+            "total_amount": 8142.35
+        },
+        {
+            "time": 88,
+            "transaction_count": 16,
+            "total_amount": 5018.0
+        },
+        {
+            "time": 89,
+            "transaction_count": 23,
+            "total_amount": 5695.77
+        },
+        {
+            "time": 90,
+            "transaction_count": 17,
+            "total_amount": 5116.29
+        },
+        {
+            "time": 91,
+            "transaction_count": 19,
+            "total_amount": 5431.24
+        },
+        {
+            "time": 92,
+            "transaction_count": 20,
+            "total_amount": 5778.11
+        },
+        {
+            "time": 93,
+            "transaction_count": 31,
+            "total_amount": 8559.4
+        },
+        {
+            "time": 94,
+            "transaction_count": 27,
+            "total_amount": 8539.84
+        },
+        {
+            "time": 95,
+            "transaction_count": 20,
+            "total_amount": 6279.19
+        },
+        {
+            "time": 96,
+            "transaction_count": 21,
+            "total_amount": 6183.75
+        },
+        {
+            "time": 97,
+            "transaction_count": 24,
+            "total_amount": 7324.09
+        },
+        {
+            "time": 98,
+            "transaction_count": 25,
+            "total_amount": 7947.46
+        },
+        {
+            "time": 99,
+            "transaction_count": 26,
+            "total_amount": 7033.84
+        },
+        {
+            "time": 100,
+            "transaction_count": 23,
+            "total_amount": 5525.75
+        },
+        {
+            "time": 101,
+            "transaction_count": 20,
+            "total_amount": 5425.28
+        },
+        {
+            "time": 102,
+            "transaction_count": 25,
+            "total_amount": 7114.96
+        },
+        {
+            "time": 103,
+            "transaction_count": 23,
+            "total_amount": 7546.06
+        },
+        {
+            "time": 104,
+            "transaction_count": 19,
+            "total_amount": 5726.94
+        },
+        {
+            "time": 105,
+            "transaction_count": 22,
+            "total_amount": 6930.87
+        },
+        {
+            "time": 106,
+            "transaction_count": 26,
+            "total_amount": 6567.7
+        },
+        {
+            "time": 107,
+            "transaction_count": 24,
+            "total_amount": 6841.49
+        },
+        {
+            "time": 108,
+            "transaction_count": 20,
+            "total_amount": 5989.79
+        },
+        {
+            "time": 109,
+            "transaction_count": 24,
+            "total_amount": 6995.12
+        },
+        {
+            "time": 110,
+            "transaction_count": 24,
+            "total_amount": 7195.69
+        },
+        {
+            "time": 111,
+            "transaction_count": 25,
+            "total_amount": 6913.72
+        },
+        {
+            "time": 112,
+            "transaction_count": 31,
+            "total_amount": 8268.28
+        },
+        {
+            "time": 113,
+            "transaction_count": 25,
+            "total_amount": 6812.52
+        },
+        {
+            "time": 114,
+            "transaction_count": 20,
+            "total_amount": 5187.8
+        },
+        {
+            "time": 115,
+            "transaction_count": 22,
+            "total_amount": 6265.29
+        },
+        {
+            "time": 116,
+            "transaction_count": 16,
+            "total_amount": 4195.92
+        },
+        {
+            "time": 117,
+            "transaction_count": 15,
+            "total_amount": 4711.92
+        },
+        {
+            "time": 118,
+            "transaction_count": 20,
+            "total_amount": 5611.22
+        },
+        {
+            "time": 119,
+            "transaction_count": 18,
+            "total_amount": 5707.28
+        },
+        {
+            "time": 120,
+            "transaction_count": 24,
+            "total_amount": 7142.69
+        },
+        {
+            "time": 121,
+            "transaction_count": 22,
+            "total_amount": 6173.31
+        },
+        {
+            "time": 122,
+            "transaction_count": 19,
+            "total_amount": 5504.92
+        },
+        {
+            "time": 123,
+            "transaction_count": 21,
+            "total_amount": 5788.8
+        },
+        {
+            "time": 124,
+            "transaction_count": 15,
+            "total_amount": 4051.48
+        },
+        {
+            "time": 125,
+            "transaction_count": 17,
+            "total_amount": 4946.91
+        },
+        {
+            "time": 126,
+            "transaction_count": 14,
+            "total_amount": 4149.73
+        },
+        {
+            "time": 127,
+            "transaction_count": 15,
+            "total_amount": 4549.89
+        },
+        {
+            "time": 128,
+            "transaction_count": 15,
+            "total_amount": 4139.22
+        },
+        {
+            "time": 129,
+            "transaction_count": 14,
+            "total_amount": 4503.23
+        },
+        {
+            "time": 130,
+            "transaction_count": 11,
+            "total_amount": 3567.56
+        },
+        {
+            "time": 131,
+            "transaction_count": 12,
+            "total_amount": 3402.49
+        },
+        {
+            "time": 132,
+            "transaction_count": 12,
+            "total_amount": 3239.22
+        },
+        {
+            "time": 133,
+            "transaction_count": 11,
+            "total_amount": 3191.93
+        },
+        {
+            "time": 134,
+            "transaction_count": 14,
+            "total_amount": 4137.89
+        },
+        {
+            "time": 135,
+            "transaction_count": 16,
+            "total_amount": 4429.79
+        },
+        {
+            "time": 136,
+            "transaction_count": 12,
+            "total_amount": 3819.07
+        },
+        {
+            "time": 137,
+            "transaction_count": 9,
+            "total_amount": 2471.15
+        },
+        {
+            "time": 138,
+            "transaction_count": 13,
+            "total_amount": 3629.76
+        },
+        {
+            "time": 139,
+            "transaction_count": 12,
+            "total_amount": 3346.22
+        },
+        {
+            "time": 140,
+            "transaction_count": 13,
+            "total_amount": 4054.43
+        },
+        {
+            "time": 141,
+            "transaction_count": 12,
+            "total_amount": 3372.92
+        },
+        {
+            "time": 142,
+            "transaction_count": 12,
+            "total_amount": 3517.98
+        },
+        {
+            "time": 143,
+            "transaction_count": 10,
+            "total_amount": 3294.48
+        },
+        {
+            "time": 144,
+            "transaction_count": 8,
+            "total_amount": 2615.32
+        },
+        {
+            "time": 145,
+            "transaction_count": 9,
+            "total_amount": 2615.87
+        },
+        {
+            "time": 146,
+            "transaction_count": 8,
+            "total_amount": 2360.48
+        },
+        {
+            "time": 147,
+            "transaction_count": 9,
+            "total_amount": 2900.63
+        },
+        {
+            "time": 148,
+            "transaction_count": 7,
+            "total_amount": 2139.87
+        },
+        {
+            "time": 149,
+            "transaction_count": 10,
+            "total_amount": 2315.74
+        }
+    ],
+    "interpretation": "This analysis describes observed transaction behaviour among cluster members and their external counterparties. Account roles are heuristic descriptions, not confirmed criminal roles."
+}

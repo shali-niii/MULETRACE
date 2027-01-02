@@ -1,0 +1,38 @@
+{
+    "total_accounts_flagged_by_both_models": 21,
+    "total_connected_clusters": 1,
+    "accounts_in_clusters": 20,
+    "isolated_suspicious_accounts": [
+        "19967"
+    ],
+    "clusters": [
+        {
+            "cluster_id": "CLUSTER_1",
+            "account_count": 20,
+            "transaction_count": 44,
+            "accounts": [
+                "1883",
+                "19977",
+                "19982",
+                "19984",
+                "19988",
+                "6049",
+                "8233",
+                "9625",
+                "9768",
+                "9943",
+                "9958",
+                "9981",
+                "9987",
+                "9988",
+                "9989",
+                "9991",
+                "9996",
+                "9997",
+                "9998",
+                "9999"
+            ]
+        }
+    ],
+    "interpretation": "Clusters represent groups of accounts flagged by both models and connected through observed transactions. They are investigation candidates, not confirmed money-mule networks."
+}

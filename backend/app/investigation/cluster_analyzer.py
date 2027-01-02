@@ -8,7 +8,12 @@ from collections import Counter
 
 class ClusterAnalyzer:
 
-    def __init__(self):
+    def __init__(self, account_id=None):
+
+        self.account_id = (
+            str(account_id) if account_id is not None
+            else "unscoped"
+        )
 
         self.graph_path = Path(
             "datasets/processed/amlsim/amlsim_graph.graphml"
@@ -29,6 +34,7 @@ class ClusterAnalyzer:
         )
 
         print("\nInitializing Cluster Analyzer...")
+        print("Investigation Account:", self.account_id)
 
         self.graph = nx.read_graphml(
             self.graph_path
@@ -280,7 +286,8 @@ class ClusterAnalyzer:
     def analyse_cluster(self, cluster_id):
 
         print(
-            f"\nAnalysing {cluster_id}..."
+            f"\nAnalysing cluster {cluster_id} "
+            f"for account {self.account_id}..."
         )
 
         cluster_accounts, transactions = (
@@ -317,6 +324,8 @@ class ClusterAnalyzer:
 
         report = {
 
+            "investigation_account_id": self.account_id,
+
             "cluster_id": cluster_id,
 
             "accounts": account_results.to_dict(
@@ -336,10 +345,16 @@ class ClusterAnalyzer:
 
         }
 
-        # Save JSON report
+        # --------------------------------------------------
+        # SAVE ACCOUNT-SPECIFIC JSON REPORT
+        # --------------------------------------------------
+
         output_file = (
             self.output_dir
-            / f"cluster_analysis_{cluster_id}.json"
+            / (
+                f"cluster_analysis_{self.account_id}_"
+                f"{cluster_id}.json"
+            )
         )
 
         with open(
@@ -354,10 +369,16 @@ class ClusterAnalyzer:
                 indent=4
             )
 
-        # Save account-level CSV
+        # --------------------------------------------------
+        # SAVE ACCOUNT-SPECIFIC CSV
+        # --------------------------------------------------
+
         csv_file = (
             self.output_dir
-            / f"cluster_account_analysis_{cluster_id}.csv"
+            / (
+                f"cluster_account_analysis_{self.account_id}_"
+                f"{cluster_id}.csv"
+            )
         )
 
         account_results.to_csv(
@@ -366,6 +387,11 @@ class ClusterAnalyzer:
         )
 
         print("\nCLUSTER ANALYSIS SUMMARY")
+
+        print(
+            "Investigation account:",
+            self.account_id
+        )
 
         print(
             "Accounts:",
@@ -382,9 +408,7 @@ class ClusterAnalyzer:
             structure["external_transaction_count"]
         )
 
-        print(
-            "\nAccount-level results:"
-        )
+        print("\nAccount-level results:")
 
         print(
             account_results.to_string(index=False)
