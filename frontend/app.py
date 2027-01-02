@@ -1321,7 +1321,7 @@ elif page == "Network Intelligence":
 
                 components.html(
                     network_html,
-                    height=850,
+                    height=720,
                     scrolling=True
                 )
 
