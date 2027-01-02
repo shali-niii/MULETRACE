@@ -558,7 +558,8 @@ class InvestigationReportGenerator:
                  structure.get("external_transaction_amount", 0)],
 
                 ["Directed Cycles",
-                 structure.get("directed_cycle_count", 0)]
+                 f"{structure.get('directed_cycle_count', 0)}"
+                 + ("+" if structure.get("directed_cycles_truncated") else "")]
             ]
 
             story.append(self.create_table(
