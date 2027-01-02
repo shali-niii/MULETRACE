@@ -1,5 +1,6 @@
 import json
 import sys
+import textwrap
 from pathlib import Path
 
 import pandas as pd
@@ -32,20 +33,31 @@ REPORTS_DIR = BASE_DIR / "datasets" / "reports"
 
 
 # ==========================================================
+# HTML RENDERING
+# ==========================================================
+
+def render_html(html):
+    cleaned_html = textwrap.dedent(html).strip()
+
+    if cleaned_html:
+        st.html(cleaned_html)
+
+
+# ==========================================================
 # DESIGN SYSTEM
 # ==========================================================
 
-st.markdown("""
+render_html("""
 <style>
 
 .stApp {
-    background-color: #0D1411;
+    background: #090F0C;
     color: #E5EAE7;
 }
 
 .block-container {
-    max-width: 1500px;
-    padding: 2.5rem 3rem 2rem 3rem;
+    max-width: 1550px;
+    padding: 2rem 3rem;
 }
 
 h1, h2, h3, h4 {
@@ -53,7 +65,7 @@ h1, h2, h3, h4 {
 }
 
 p, label, li {
-    color: #C5D0C9;
+    color: #B9C7BF;
 }
 
 [data-testid="stHeader"] {
@@ -62,167 +74,287 @@ p, label, li {
 
 [data-testid="stToolbar"] {
     visibility: hidden;
-    height: 0;
 }
 
-#MainMenu,
-footer {
+#MainMenu, footer {
     visibility: hidden;
 }
 
 /* SIDEBAR */
 
 [data-testid="stSidebar"] {
-    background-color: #101916;
-    border-right: 1px solid #304139;
+    background: #0D1712;
+    border-right: 1px solid #294635;
     min-width: 270px;
     max-width: 270px;
 }
 
 [data-testid="stSidebar"] > div:first-child {
-    padding: 2rem 1.3rem;
-}
-
-[data-testid="stSidebar"] h2 {
-    color: #E5EAE7 !important;
-    font-size: 23px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-[data-testid="stSidebar"] p {
-    color: #89958F;
+    padding: 2rem 1.2rem;
 }
 
 [data-testid="stSidebar"] hr {
-    border-color: #304139;
-    margin: 25px 0;
+    border-color: #294635;
+    margin: 24px 0;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label {
-    color: #C5D0CA;
-    font-size: 14px;
-    padding: 7px 9px;
+    color: #AAB9B0;
+    font-size: 13px;
+    padding: 9px;
     border-radius: 7px;
-    transition: 0.2s ease;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #1B2B23;
+    background: #192B20;
     color: #A2D8BD;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-    background: #1B3027;
+    background: #1B3024;
     color: #A2D8BD !important;
-    border-radius: 8px;
+    border-left: 3px solid #79C69C;
 }
 
 [data-testid="stSidebar"] [data-testid="stRadio"] input {
-    accent-color: #83B8A1 !important;
+    accent-color: #83B8A1;
 }
 
-/* BRANDING */
+/* BRAND */
 
 .brand-title {
-    font-size: 48px;
+    color: #EDF4EF;
+    font-size: 43px;
     font-weight: 850;
-    letter-spacing: 5px;
-    color: #E8EFEB;
-    margin: 0;
+    letter-spacing: 6px;
     line-height: 1.2;
 }
 
 .brand-subtitle {
-    color: #DCE5E0;
-    font-size: 11px;
+    color: #82B99A;
+    font-size: 10px;
     letter-spacing: 3px;
     margin-top: 10px;
-    margin-bottom: 42px;
-    text-shadow: 0 0 5px #DCE5E080;
+    margin-bottom: 35px;
 }
 
-/* STATUS */
-
-.status-pill {
-    display: inline-block;
-    background: #192B23;
-    color: #A2D8BD;
-    border: 1px solid #426C58;
-    border-radius: 20px;
-    padding: 7px 13px;
-    font-size: 10px;
-    letter-spacing: 1.3px;
-    margin-bottom: 15px;
-}
-
-/* PAGE HEADINGS */
+/* HEADINGS */
 
 .page-title {
-    font-size: 31px;
-    font-weight: 700;
+    font-size: 29px;
+    font-weight: 750;
     color: #E5EAE7;
-    margin-top: 15px;
+    margin-top: 12px;
     margin-bottom: 5px;
 }
 
 .page-description {
-    font-size: 14px;
-    color: #89958F;
-    margin-bottom: 27px;
+    font-size: 13px;
+    color: #84958B;
+    margin-bottom: 25px;
 }
-
-/* SECTION HEADINGS */
 
 .section-heading {
     color: #E7ECE9;
-    font-size: 19px;
-    font-weight: 700;
-    border-left: 4px solid #83B8A1;
+    font-size: 18px;
+    font-weight: 750;
+    border-left: 4px solid #76C394;
     padding: 8px 0 8px 13px;
-    margin-top: 25px;
+    margin-top: 28px;
     margin-bottom: 20px;
 }
 
-/* METRIC CARDS */
+/* WELCOME HERO */
 
-.metric-card {
-    background: #18231E;
-    border: 1px solid #304139;
-    border-radius: 12px;
-    padding: 20px 19px;
-    min-height: 130px;
-    transition: 0.2s ease;
+.hero {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(120deg, #14271C, #0E1913 70%);
+    border: 1px solid #365B43;
+    border-radius: 18px;
+    padding: 55px 48px;
+    margin-top: 15px;
+    margin-bottom: 35px;
 }
 
-.metric-card:hover {
-    border-color: #6B9B82;
-    background: #1B2B23;
+.hero-eyebrow {
+    color: #8BC9A0;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+.hero-title {
+    color: #F0F5F1;
+    font-size: 47px;
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+
+.hero-title span {
+    color: #8BC9A0;
+}
+
+.hero-description {
+    color: #A6B6AB;
+    font-size: 14px;
+    line-height: 1.9;
+    max-width: 650px;
+    margin-top: 20px;
+}
+
+.hero-symbol {
+    position: absolute;
+    right: 55px;
+    top: 48px;
+    color: #477A57;
+    font-size: 145px;
+    opacity: 0.35;
+}
+
+.hero-tag {
+    display: inline-block;
+    color: #A4D9B5;
+    background: #1B3524;
+    border: 1px solid #426D4E;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    margin-bottom: 22px;
+}
+
+/* MODULE CARDS */
+
+.module-card {
+    background: linear-gradient(145deg, #17251C, #101A14);
+    border: 1px solid #304C38;
+    border-radius: 13px;
+    padding: 23px;
+    min-height: 190px;
+    transition: all 0.25s ease;
+}
+
+.module-card:hover {
+    background: #1B3022;
+    border-color: #79B98A;
+    transform: translateY(-4px);
+}
+
+.module-icon {
+    color: #8BC9A0;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+.module-title {
+    color: #E5EAE7;
+    font-size: 17px;
+    font-weight: 750;
+    margin-bottom: 10px;
+}
+
+.module-description {
+    color: #89998F;
+    font-size: 12px;
+    line-height: 1.8;
+    min-height: 48px;
+}
+
+.module-arrow {
+    color: #8BC9A0;
+    font-size: 11px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    margin-top: 18px;
+}
+
+/* WORKFLOW */
+
+.workflow-card {
+    background: #121D16;
+    border: 1px solid #2D4835;
+    border-radius: 12px;
+    padding: 21px;
+    min-height: 145px;
+}
+
+.workflow-number {
+    color: #76B88B;
+    font-size: 11px;
+    letter-spacing: 2px;
+    font-weight: 750;
+}
+
+.workflow-title {
+    color: #E5EAE7;
+    font-size: 16px;
+    font-weight: 750;
+    margin-top: 13px;
+}
+
+.workflow-description {
+    color: #89998F;
+    font-size: 11px;
+    line-height: 1.7;
+    margin-top: 8px;
+}
+
+/* TECHNOLOGY */
+
+.tech-card {
+    background: #131F17;
+    border: 1px solid #2C4533;
+    border-radius: 10px;
+    padding: 17px;
+    text-align: center;
+}
+
+.tech-name {
+    color: #A4D9B5;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.tech-description {
+    color: #84958B;
+    font-size: 10px;
+    margin-top: 7px;
+}
+
+/* METRICS */
+
+.metric-card {
+    background: linear-gradient(145deg, #17251C, #111B15);
+    border: 1px solid #294635;
+    border-radius: 13px;
+    padding: 23px;
+    min-height: 135px;
 }
 
 .metric-label {
-    color: #A3B0A9;
+    color: #8FA398;
     font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 1.2px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
     text-transform: uppercase;
-    line-height: 1.6;
-    min-height: 34px;
 }
 
 .metric-value {
     color: #A2D8BD;
     font-size: 32px;
     font-weight: 800;
-    margin-top: 12px;
+    margin-top: 13px;
 }
 
-/* NATIVE CONTAINERS */
+/* CONTAINERS */
 
 [data-testid="stVerticalBlockBorderWrapper"] {
-    background-color: #151F1A;
-    border-color: #304139 !important;
-    border-radius: 11px;
+    background: #111B15;
+    border-color: #294635 !important;
+    border-radius: 12px;
 }
 
 /* MODEL CARDS */
@@ -232,129 +364,59 @@ footer {
     margin-bottom: 12px;
 }
 
-.st-key-model-random-forest [data-testid="stVerticalBlockBorderWrapper"],
-.st-key-model-xgboost [data-testid="stVerticalBlockBorderWrapper"] {
-    background: #151F1A;
-    border: 1px solid #304139;
-    border-radius: 11px;
-}
-
-/* MODEL PROBABILITY */
-
 .model-probability {
-    color: #A2D8BD;
-    font-size: 29px;
-    font-weight: 750;
-    margin: 0 0 8px 0;
+    color: #91D5A9;
+    font-size: 30px;
+    font-weight: 800;
+    margin-bottom: 8px;
 }
 
-/* STATUS BADGES */
+/* BADGES */
 
 .status-not-flagged {
     display: inline-block;
-    background: #1B3027;
-    color: #A2D8BD;
-    border: 1px solid #426C58;
+    background: #183324;
+    color: #91D5A9;
+    border: 1px solid #39714D;
     border-radius: 20px;
     padding: 6px 12px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.5px;
 }
 
 .status-flagged {
     display: inline-block;
-    background: #382522;
-    color: #D98282;
-    border: 1px solid #754642;
+    background: #38201D;
+    color: #E78A7E;
+    border: 1px solid #82443C;
     border-radius: 20px;
     padding: 6px 12px;
     font-size: 10px;
     font-weight: 700;
-    letter-spacing: 0.5px;
 }
 
-/* STREAMLIT METRICS */
-
-[data-testid="stMetric"] {
-    background: #18231E;
-    border: 1px solid #304139;
-    border-radius: 10px;
-    padding: 15px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #A3B0A9;
-}
-
-[data-testid="stMetricValue"] {
-    color: #A2D8BD;
-    font-weight: 750;
-}
-
-/* PANEL TITLES */
+/* PANELS */
 
 .panel-title {
-    color: #E5EAE7;
-    font-size: 16px;
-    font-weight: 700;
+    color: #DCE9DF;
+    font-size: 12px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
     padding-bottom: 13px;
-    border-bottom: 1px solid #304139;
+    border-bottom: 1px solid #294635;
     margin-bottom: 16px;
-}
-
-/* OBSERVATION PANEL */
-
-.observation-text {
-    color: #E5EAE7;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.observation-highlight {
-    color: #A2D8BD;
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* DATA SOURCE */
-
-.source-card {
-    background: #18231E;
-    border: 1px solid #304139;
-    border-radius: 10px;
-    padding: 17px;
-    margin-top: 20px;
-}
-
-.source-heading {
-    color: #91CDB0;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-}
-
-.source-name {
-    color: #E5EAE7;
-    font-size: 15px;
-    font-weight: 650;
-    margin-top: 12px;
-}
-
-.source-description {
-    color: #89958F;
-    font-size: 11px;
-    margin-top: 4px;
 }
 
 /* BUTTONS */
 
 .stButton > button {
-    background: #527D68;
+    background: linear-gradient(110deg, #326849, #4B9167);
     color: #F1F5F2;
-    border: 1px solid #6B9B82;
+    border: 1px solid #5C9C73;
     border-radius: 7px;
-    font-weight: 650;
+    font-weight: 700;
     padding: 9px 17px;
+    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
@@ -363,31 +425,55 @@ footer {
     border-color: #83B8A1;
 }
 
+/* MODULE BUTTONS */
+
+div[class*="st-key-module_"] button {
+    width: 100%;
+    text-align: left;
+    background: #17271D;
+    border: 1px solid #365A41;
+    color: #A8D9B6;
+    min-height: 43px;
+}
+
+div[class*="st-key-module_"] button:hover {
+    background: #294B32;
+    color: white;
+}
+
 /* INPUTS */
 
 .stTextInput input {
-    background: #18231E;
+    background: #142019;
     color: #E5EAE7;
-    border: 1px solid #405348;
+    border: 1px solid #385543;
     border-radius: 7px;
 }
 
-.stTextInput input:focus {
-    border-color: #83B8A1;
+/* METRICS */
+
+[data-testid="stMetric"] {
+    background: #15221A;
+    border: 1px solid #294635;
+    border-radius: 9px;
+    padding: 13px;
+}
+
+[data-testid="stMetricLabel"] {
+    color: #94A69A;
+}
+
+[data-testid="stMetricValue"] {
+    color: #A2D8BD;
+    font-weight: 750;
 }
 
 /* DATAFRAMES */
 
 [data-testid="stDataFrame"] {
-    border: 1px solid #304139;
+    border: 1px solid #294635;
     border-radius: 9px;
     overflow: hidden;
-}
-
-/* DIVIDERS */
-
-hr {
-    border-color: #304139;
 }
 
 /* FOOTER */
@@ -397,32 +483,30 @@ hr {
     color: #77857D;
     font-size: 10px;
     letter-spacing: 2px;
-    padding: 20px;
+    padding: 25px;
+    margin-top: 25px;
 }
 
-/* RESPONSIVE */
+hr {
+    border-color: #263B30;
+}
 
 @media (max-width: 900px) {
     .block-container {
-        padding: 1.5rem;
+        padding: 1.2rem;
     }
 
-    .brand-title {
-        font-size: 35px;
+    .hero-title {
+        font-size: 32px;
     }
 
-    .brand-subtitle {
-        font-size: 9px;
-        letter-spacing: 2px;
-    }
-
-    .page-title {
-        font-size: 25px;
+    .hero-symbol {
+        display: none;
     }
 }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
 
 # ==========================================================
@@ -447,30 +531,32 @@ def load_json(filename):
 
 def metric_card(label, value):
 
-    html = f"""<div class="metric-card">
-<div class="metric-label">{label}</div>
-<div class="metric-value">{value}</div>
-</div>"""
-
-    st.markdown(html, unsafe_allow_html=True)
+    render_html(f"""
+    <div class="metric-card">
+        <div class="metric-label">{label}</div>
+        <div class="metric-value">{value}</div>
+    </div>
+    """)
 
 
 def section_heading(number, title):
 
-    html = f"""<div class="section-heading">
-<span style="color:#83B8A1;font-size:13px;">{number} / </span>
-{title}
-</div>"""
-
-    st.markdown(html, unsafe_allow_html=True)
+    render_html(f"""
+    <div class="section-heading">
+        <span style="color:#83B8A1;font-size:13px;">
+            {number} /
+        </span>
+        {title}
+    </div>
+    """)
 
 
 def page_heading(title, description):
 
-    html = f"""<div class="page-title">{title}</div>
-<div class="page-description">{description}</div>"""
-
-    st.markdown(html, unsafe_allow_html=True)
+    render_html(f"""
+    <div class="page-title">{title}</div>
+    <div class="page-description">{description}</div>
+    """)
 
 
 # ==========================================================
@@ -490,31 +576,30 @@ def model_card(name, probability, classification):
     with st.container(border=True, key=container_key):
 
         st.markdown(
-            f"<h3 style='margin-bottom:8px;'>{name}</h3>",
+            f"<h3>{name}</h3>",
             unsafe_allow_html=True
         )
 
         st.caption("RISK PROBABILITY")
 
-        st.markdown(
-            f'<div class="model-probability">{probability:.2%}</div>',
-            unsafe_allow_html=True
-        )
+        render_html(f"""
+        <div class="model-probability">
+            {probability:.2%}
+        </div>
+        """)
 
         if is_flagged:
-            st.markdown(
-                '<span class="status-flagged">FLAGGED</span>',
-                unsafe_allow_html=True
+            render_html(
+                '<span class="status-flagged">FLAGGED</span>'
             )
         else:
-            st.markdown(
-                '<span class="status-not-flagged">NOT FLAGGED</span>',
-                unsafe_allow_html=True
+            render_html(
+                '<span class="status-not-flagged">NOT FLAGGED</span>'
             )
 
 
 # ==========================================================
-# ACCOUNT INVESTIGATION BACKEND
+# BACKEND FUNCTIONS
 # ==========================================================
 
 @st.cache_resource
@@ -546,6 +631,7 @@ def display_path_results(paths, direction):
             st.write(" → ".join(map(str, path)))
 
             if transactions:
+
                 st.markdown("**Transactions**")
 
                 st.dataframe(
@@ -584,12 +670,15 @@ def display_shap_explanations(explanations):
                 column in explanation_df.columns
                 for column in required_columns
             ):
-                st.warning("SHAP explanation has an unexpected format.")
+
+                st.warning("Unexpected SHAP explanation format.")
+
                 st.dataframe(
                     explanation_df,
                     hide_index=True,
                     use_container_width=True
                 )
+
                 continue
 
             st.dataframe(
@@ -599,10 +688,18 @@ def display_shap_explanations(explanations):
             )
 
             st.caption(
-                "Positive SHAP contributions increase the model's "
-                "predicted risk relative to its baseline; negative "
-                "contributions decrease it."
+                "Positive SHAP contributions increase predicted risk "
+                "relative to the model baseline; negative contributions "
+                "decrease it."
             )
+
+
+# ==========================================================
+# NAVIGATION CALLBACK
+# ==========================================================
+
+def navigate_to(destination):
+    st.session_state["main_navigation"] = destination
 
 
 # ==========================================================
@@ -611,207 +708,344 @@ def display_shap_explanations(explanations):
 
 with st.sidebar:
 
-    st.markdown(
-        "<h2>◈ MULETRACE</h2>",
-        unsafe_allow_html=True
-    )
+    render_html("""
+    <div style="
+        color:#E8EFEB;
+        font-size:25px;
+        font-weight:850;
+        letter-spacing:2px;
+    ">
+        ◈ MULETRACE
+    </div>
 
-    st.caption("FINANCIAL CRIME INTELLIGENCE")
+    <div style="
+        color:#83B8A1;
+        font-size:9px;
+        letter-spacing:2px;
+        margin-top:6px;
+    ">
+        FINANCIAL CRIME INTELLIGENCE
+    </div>
+    """)
 
     st.divider()
 
-    st.markdown(
-        "<p style='letter-spacing:2px;font-size:10px;'>WORKSPACE</p>",
-        unsafe_allow_html=True
-    )
+    render_html("""
+    <div style="
+        color:#71877A;
+        font-size:9px;
+        letter-spacing:2px;
+        margin-bottom:10px;
+    ">
+        INTELLIGENCE WORKSPACE
+    </div>
+    """)
+
+    page_options = [
+        "Command Centre",
+        "Account Investigation",
+        "Network Intelligence",
+        "Cluster Intelligence",
+        "Investigation Reports"
+    ]
+
+    if "main_navigation" not in st.session_state:
+        st.session_state["main_navigation"] = "Command Centre"
 
     page = st.radio(
         "Navigation",
-        [
-            "Overview",
-            "Account Investigation",
-            "Transaction Network",
-            "Cluster Intelligence",
-            "Investigation Reports"
-        ],
-        label_visibility="collapsed"
+        page_options,
+        label_visibility="collapsed",
+        key="main_navigation"
     )
 
     st.divider()
 
-    st.markdown("""
-    <div class="source-card">
-        <div class="source-heading">DATA SOURCE</div>
-        <div class="source-name">IBM AMLSim</div>
-        <div class="source-description">
+    render_html("""
+    <div style="
+        background:#142019;
+        border:1px solid #294635;
+        border-radius:10px;
+        padding:17px;
+    ">
+        <div style="
+            color:#83B8A1;
+            font-size:9px;
+            letter-spacing:2px;
+        ">
+            DATA SOURCE
+        </div>
+
+        <div style="
+            color:#E5EAE7;
+            font-size:15px;
+            font-weight:700;
+            margin-top:12px;
+        ">
+            IBM AMLSim
+        </div>
+
+        <div style="
+            color:#84958B;
+            font-size:10px;
+            margin-top:5px;
+        ">
             Synthetic transaction dataset
         </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.write("")
     st.caption("MULETRACE · v1.0")
 
 
 # ==========================================================
-# MAIN HEADER
+# GLOBAL HEADER
 # ==========================================================
 
-st.markdown(
-    '<div class="status-pill">● SYSTEM OPERATIONAL</div>',
-    unsafe_allow_html=True
-)
+if page != "Command Centre":
 
-st.markdown(
-    '<div class="brand-title">MULETRACE</div>',
-    unsafe_allow_html=True
-)
+    render_html("""
+    <div class="status-pill">
+        ● INTELLIGENCE SYSTEM OPERATIONAL
+    </div>
 
-st.markdown("""
-<div class="brand-subtitle">
-FINANCIAL CRIME INVESTIGATION & NETWORK INTELLIGENCE
-</div>
-""", unsafe_allow_html=True)
+    <div class="brand-title">
+        MULETRACE
+    </div>
+
+    <div class="brand-subtitle">
+        FINANCIAL CRIME INVESTIGATION & NETWORK INTELLIGENCE
+    </div>
+    """)
 
 
 # ==========================================================
-# OVERVIEW
+# COMMAND CENTRE — WELCOME PAGE
 # ==========================================================
 
-if page == "Overview":
+if page == "Command Centre":
 
-    page_heading(
-        "Investigation Overview",
-        "Monitor account risk, transaction behaviour and suspicious network relationships."
+    # HERO
+
+    render_html("""
+    <div class="hero">
+
+        <div class="hero-symbol">◈</div>
+
+        <div class="hero-eyebrow">
+            FINANCIAL CRIME INTELLIGENCE PLATFORM
+        </div>
+
+        <div class="hero-tag">
+            ◉ INTELLIGENCE. ANALYSIS. DISCOVERY.
+        </div>
+
+        <div class="hero-title">
+            See the connections.<br>
+            <span>Uncover the networks.</span>
+        </div>
+
+        <div class="hero-description">
+            Welcome to MULETRACE — an intelligent financial crime
+            investigation platform designed to identify suspicious
+            transaction patterns, analyse connected accounts and
+            uncover potential coordinated money-mule networks.
+        </div>
+
+    </div>
+    """)
+
+    # EXPLORE MODULES
+
+    section_heading("01", "Explore Intelligence Modules")
+
+    st.caption(
+        "Choose a module to begin exploring the MULETRACE platform."
     )
 
-    network_data = load_json("network_summary_1052.json")
-    cluster_data = load_json("suspicious_cluster_summary.json")
+    module_data = [
+        {
+            "icon": "◈",
+            "title": "Account Investigation",
+            "description": (
+                "Investigate individual accounts, evaluate model-based "
+                "risk and understand transaction behaviour."
+            ),
+            "destination": "Account Investigation",
+            "key": "module_account"
+        },
+        {
+            "icon": "⌘",
+            "title": "Network Intelligence",
+            "description": (
+                "Visualise transaction relationships, trace fund flows "
+                "and explore connected account networks."
+            ),
+            "destination": "Network Intelligence",
+            "key": "module_network"
+        },
+        {
+            "icon": "⬡",
+            "title": "Cluster Intelligence",
+            "description": (
+                "Explore connected suspicious groups and examine "
+                "potential coordinated transaction activity."
+            ),
+            "destination": "Cluster Intelligence",
+            "key": "module_cluster"
+        },
+        {
+            "icon": "▤",
+            "title": "Investigation Reports",
+            "description": (
+                "Access structured investigation findings and "
+                "download generated PDF reports."
+            ),
+            "destination": "Investigation Reports",
+            "key": "module_reports"
+        }
+    ]
 
-    if network_data and cluster_data:
+    columns = st.columns(2, gap="large")
 
-        stats = network_data["connected_account_statistics"]
+    for index, module in enumerate(module_data):
 
-        col1, col2, col3, col4 = st.columns(4)
+        with columns[index % 2]:
 
-        with col1:
-            metric_card(
-                "Investigated Account",
-                network_data["investigated_account"]
-            )
+            render_html(f"""
+            <div class="module-card">
 
-        with col2:
-            metric_card(
-                "Connected Accounts",
-                stats["total_connected_accounts"]
-            )
-
-        with col3:
-            metric_card(
-                "Flagged by Both Models",
-                stats["flagged_by_both"]
-            )
-
-        with col4:
-            metric_card(
-                "Suspicious Clusters",
-                cluster_data["total_connected_clusters"]
-            )
-
-        st.write("")
-
-        assessment = network_data["original_account_assessment"]
-
-        left, right = st.columns(2, gap="large")
-
-        with left:
-
-            section_heading("01", "Model Risk Assessment")
-
-            rf = assessment["Random Forest"]
-            xgb = assessment["XGBoost"]
-
-            model_card(
-                "Random Forest",
-                rf["risk_probability"],
-                rf["classification"]
-            )
-
-            model_card(
-                "XGBoost",
-                xgb["risk_probability"],
-                xgb["classification"]
-            )
-
-        with right:
-
-            section_heading("02", "Network Investigation")
-
-            flow = network_data["transaction_flow"]
-            patterns = network_data["transaction_patterns"]
-
-            with st.container(border=True):
-
-                st.markdown(
-                    '<div class="panel-title">Transaction Flow</div>',
-                    unsafe_allow_html=True
-                )
-
-                flow_col1, flow_col2 = st.columns(2)
-
-                with flow_col1:
-                    st.metric("Forward Paths", flow["forward_paths"])
-
-                with flow_col2:
-                    st.metric("Backward Paths", flow["backward_paths"])
-
-            with st.container(border=True):
-
-                st.markdown(
-                    '<div class="panel-title">Pattern Detection</div>',
-                    unsafe_allow_html=True
-                )
-
-                st.write(
-                    "Fan-in detected:",
-                    "Yes" if patterns["fan_in_detected"] else "No"
-                )
-
-                st.write(
-                    "Fan-out detected:",
-                    "Yes" if patterns["fan_out_detected"] else "No"
-                )
-
-        with st.container(border=True):
-
-            st.markdown("### ⓘ Investigation Observation")
-
-            st.markdown(
-                "Account 1052 was not flagged by either model. "
-                "However, six connected accounts were flagged by both models."
-            )
-
-            st.markdown(
-                """
-                <div class="observation-highlight">
-                This highlights potentially suspicious activity within
-                the connected transaction network that warrants further investigation.
+                <div class="module-icon">
+                    {module["icon"]}
                 </div>
-                """,
-                unsafe_allow_html=True
+
+                <div class="module-title">
+                    {module["title"]}
+                </div>
+
+                <div class="module-description">
+                    {module["description"]}
+                </div>
+
+                <div class="module-arrow">
+                    EXPLORE MODULE
+                </div>
+
+            </div>
+            """)
+
+            st.button(
+                "Explore Module →",
+                key=module["key"],
+                on_click=navigate_to,
+                args=(module["destination"],),
+                use_container_width=True
             )
 
-        st.caption(
-            "Model assessments are based on synthetic AMLSim data "
-            "and do not establish confirmed real-world money-mule activity."
-        )
+    # HOW IT WORKS
 
-    else:
+    section_heading("02", "How MULETRACE Works")
 
-        st.warning(
-            "Investigation data not found. "
-            "Check that the account investigation outputs exist."
+    st.caption(
+        "An integrated approach to financial crime investigation."
+    )
+
+    workflow = [
+        (
+            "01",
+            "IDENTIFY",
+            "Identify potentially suspicious accounts through behavioural signals."
+        ),
+        (
+            "02",
+            "ANALYSE",
+            "Evaluate account activity using machine-learning risk models."
+        ),
+        (
+            "03",
+            "CONNECT",
+            "Map transaction relationships and discover connected networks."
+        ),
+        (
+            "04",
+            "INVESTIGATE",
+            "Examine suspicious patterns and generate explainable findings."
         )
+    ]
+
+    workflow_columns = st.columns(4, gap="medium")
+
+    for column, (number, title, description) in zip(
+        workflow_columns,
+        workflow
+    ):
+
+        with column:
+
+            render_html(f"""
+            <div class="workflow-card">
+
+                <div class="workflow-number">
+                    STEP {number}
+                </div>
+
+                <div class="workflow-title">
+                    {title}
+                </div>
+
+                <div class="workflow-description">
+                    {description}
+                </div>
+
+            </div>
+            """)
+
+    # TECHNOLOGY
+
+    section_heading("03", "Powered by Intelligence")
+
+    technologies = [
+        ("Random Forest", "Machine-learning risk assessment"),
+        ("XGBoost", "Predictive account classification"),
+        ("Graph Analytics", "Transaction network analysis"),
+        ("SHAP", "Model explainability")
+    ]
+
+    tech_columns = st.columns(4, gap="medium")
+
+    for column, (name, description) in zip(
+        tech_columns,
+        technologies
+    ):
+
+        with column:
+
+            render_html(f"""
+            <div class="tech-card">
+
+                <div class="tech-name">
+                    {name}
+                </div>
+
+                <div class="tech-description">
+                    {description}
+                </div>
+
+            </div>
+            """)
+
+    # FOOTER
+
+    render_html("""
+    <div class="footer">
+        ◈ MULETRACE
+        <br><br>
+        SEE THE CONNECTIONS. UNCOVER THE NETWORKS.
+        <br><br>
+        FINANCIAL CRIME INTELLIGENCE · IBM AMLSIM
+    </div>
+    """)
 
 
 # ==========================================================
@@ -846,8 +1080,6 @@ elif page == "Account Investigation":
 
             account_id = account_id_input.strip()
 
-            # CLEAR PREVIOUS INVESTIGATION STATE
-
             for key in [
                 "account_investigation_result",
                 "investigated_account_id",
@@ -856,6 +1088,7 @@ elif page == "Account Investigation":
                 "cluster_summary_account_id",
                 "report_path"
             ]:
+
                 st.session_state.pop(key, None)
 
             try:
@@ -896,7 +1129,7 @@ elif page == "Account Investigation":
                         f"Account investigation completed for {account_id}."
                     )
 
-                    # STEP 2: DETECT SUSPICIOUS CLUSTERS
+                    # CLUSTER DETECTION
 
                     with st.spinner(
                         "Detecting suspicious account clusters..."
@@ -924,7 +1157,7 @@ elif page == "Account Investigation":
                         "Suspicious cluster detection completed."
                     )
 
-                    # STEP 3: ANALYSE DETECTED CLUSTERS
+                    # CLUSTER ANALYSIS
 
                     if cluster_df is not None and not cluster_df.empty:
 
@@ -936,7 +1169,7 @@ elif page == "Account Investigation":
                                 ClusterAnalyzer
                             )
 
-                            analyzer = ClusterAnalyzer()
+                            analyzer = ClusterAnalyzer(account_id)
                             analyzer.run()
 
                         st.success(
@@ -950,7 +1183,7 @@ elif page == "Account Investigation":
                             "among the accounts assessed in this investigation."
                         )
 
-                    # STEP 4: GENERATE NETWORK VISUALISATION
+                    # NETWORK VISUALISATION
 
                     with st.spinner(
                         "Generating account-specific network visualisation..."
@@ -974,7 +1207,7 @@ elif page == "Account Investigation":
                         "Transaction network visualisation generated."
                     )
 
-                    # STEP 5: GENERATE PDF REPORT
+                    # PDF REPORT
 
                     with st.spinner(
                         "Generating investigation PDF report..."
@@ -1000,8 +1233,6 @@ elif page == "Account Investigation":
                         "Investigation report generated successfully!"
                     )
 
-                    # Balloon animation intentionally removed.
-
             except Exception as error:
 
                 st.error(
@@ -1010,9 +1241,7 @@ elif page == "Account Investigation":
 
                 st.exception(error)
 
-    # ------------------------------------------------------
-    # DISPLAY INVESTIGATION RESULTS
-    # ------------------------------------------------------
+    # DISPLAY RESULTS
 
     if "account_investigation_result" in st.session_state:
 
@@ -1035,7 +1264,7 @@ elif page == "Account Investigation":
             f"Investigation Results — Account {investigated_id}"
         )
 
-        # 02. MODEL RISK ASSESSMENT
+        # MODEL RISK
 
         section_heading("02", "Account Risk Assessment")
 
@@ -1068,50 +1297,40 @@ elif page == "Account Investigation":
                 f"Decision threshold: {xgb['threshold']:.2f}"
             )
 
-        # 03. TRANSACTION BEHAVIOUR
+        # TRANSACTION BEHAVIOUR
 
         section_heading("03", "Transaction Behaviour")
 
         statistics = assessment["transaction_statistics"]
 
-        metric_columns = st.columns(4)
-
-        transaction_metrics = [
+        metrics = [
             ("Incoming Transactions", statistics["in_degree"]),
             ("Outgoing Transactions", statistics["out_degree"]),
             ("Unique Senders", statistics["unique_senders"]),
             ("Unique Receivers", statistics["unique_receivers"])
         ]
 
-        for column, (label, value) in zip(
-            metric_columns,
-            transaction_metrics
-        ):
+        columns = st.columns(4)
+
+        for column, (label, value) in zip(columns, metrics):
 
             with column:
                 st.metric(label, f"{value:,.0f}")
 
-        metric_columns = st.columns(3)
+        metrics = [
+            ("Total Incoming Amount", statistics["total_incoming"]),
+            ("Total Outgoing Amount", statistics["total_outgoing"]),
+            ("Total Transactions", statistics["total_transactions"])
+        ]
 
-        with metric_columns[0]:
-            st.metric(
-                "Total Incoming Amount",
-                f"{statistics['total_incoming']:,.2f}"
-            )
+        columns = st.columns(3)
 
-        with metric_columns[1]:
-            st.metric(
-                "Total Outgoing Amount",
-                f"{statistics['total_outgoing']:,.2f}"
-            )
+        for column, (label, value) in zip(columns, metrics):
 
-        with metric_columns[2]:
-            st.metric(
-                "Total Transactions",
-                f"{statistics['total_transactions']:,.0f}"
-            )
+            with column:
+                st.metric(label, f"{value:,.2f}")
 
-        # 04. PATTERN DETECTION
+        # PATTERN ANALYSIS
 
         section_heading("04", "Transaction Pattern Analysis")
 
@@ -1125,9 +1344,8 @@ elif page == "Account Investigation":
 
                 if pattern_analysis["fan_in_detected"]:
 
-                    st.markdown(
-                        '<span class="status-flagged">DETECTED</span>',
-                        unsafe_allow_html=True
+                    render_html(
+                        '<span class="status-flagged">DETECTED</span>'
                     )
 
                     st.write(
@@ -1140,9 +1358,8 @@ elif page == "Account Investigation":
 
                 else:
 
-                    st.markdown(
-                        '<span class="status-not-flagged">NOT DETECTED</span>',
-                        unsafe_allow_html=True
+                    render_html(
+                        '<span class="status-not-flagged">NOT DETECTED</span>'
                     )
 
         with pattern_col2:
@@ -1153,9 +1370,8 @@ elif page == "Account Investigation":
 
                 if pattern_analysis["fan_out_detected"]:
 
-                    st.markdown(
-                        '<span class="status-flagged">DETECTED</span>',
-                        unsafe_allow_html=True
+                    render_html(
+                        '<span class="status-flagged">DETECTED</span>'
                     )
 
                     st.write(
@@ -1168,12 +1384,11 @@ elif page == "Account Investigation":
 
                 else:
 
-                    st.markdown(
-                        '<span class="status-not-flagged">NOT DETECTED</span>',
-                        unsafe_allow_html=True
+                    render_html(
+                        '<span class="status-not-flagged">NOT DETECTED</span>'
                     )
 
-        # 05. SHAP EXPLAINABILITY
+        # SHAP
 
         section_heading("05", "Model Explainability — SHAP")
 
@@ -1186,7 +1401,7 @@ elif page == "Account Investigation":
             assessment.get("shap_explanations", {})
         )
 
-        # 06. CONNECTED ACCOUNT INTELLIGENCE
+        # CONNECTED ACCOUNT INTELLIGENCE
 
         section_heading("06", "Connected Account Intelligence")
 
@@ -1194,38 +1409,21 @@ elif page == "Account Investigation":
             "connected_account_statistics"
         ]
 
-        metric_columns = st.columns(4)
-
-        connected_metrics = [
-            (
-                "Connected Accounts",
-                summary_stats["total_connected_accounts"]
-            ),
-            (
-                "Random Forest Flags",
-                summary_stats["random_forest_flagged"]
-            ),
-            (
-                "XGBoost Flags",
-                summary_stats["xgboost_flagged"]
-            ),
-            (
-                "Flagged by Both",
-                summary_stats["flagged_by_both"]
-            )
+        metrics = [
+            ("Connected Accounts", summary_stats["total_connected_accounts"]),
+            ("Random Forest Flags", summary_stats["random_forest_flagged"]),
+            ("XGBoost Flags", summary_stats["xgboost_flagged"]),
+            ("Flagged by Both", summary_stats["flagged_by_both"])
         ]
 
-        for column, (label, value) in zip(
-            metric_columns,
-            connected_metrics
-        ):
+        columns = st.columns(4)
+
+        for column, (label, value) in zip(columns, metrics):
 
             with column:
                 st.metric(label, value)
 
         if connected_risk is not None and not connected_risk.empty:
-
-            st.markdown("### Connected Account Risk Rankings")
 
             display_columns = [
                 "risk_rank",
@@ -1264,7 +1462,7 @@ elif page == "Account Investigation":
                 "No connected accounts were available for risk assessment."
             )
 
-        # 07. TRANSACTION FLOW
+        # TRANSACTION FLOW
 
         section_heading("07", "Transaction Flow Investigation")
 
@@ -1309,7 +1507,7 @@ elif page == "Account Investigation":
 
         with st.container(border=True):
 
-            st.markdown("### ⓘ Investigation Interpretation")
+            st.markdown("### Investigation Interpretation")
 
             st.write(network_summary["interpretation"])
 
@@ -1344,32 +1542,32 @@ elif page == "Account Investigation":
                 st.warning(f"Pending — {label}")
 
         st.caption(
-            "All model assessments are based on synthetic AMLSim data. "
+            "Model assessments are based on synthetic AMLSim data. "
             "A model flag or transaction pattern is an investigation "
             "indicator, not proof of real-world money-mule activity."
         )
 
 
 # ==========================================================
-# TRANSACTION NETWORK
+# NETWORK INTELLIGENCE
 # ==========================================================
 
-elif page == "Transaction Network":
+elif page == "Network Intelligence":
 
     investigated_id = st.session_state.get(
         "investigated_account_id"
     )
 
     page_heading(
-        "Transaction Network",
+        "Network Intelligence",
         (
             f"Explore transaction relationships for account {investigated_id}."
             if investigated_id
-            else "Explore the transaction relationships generated by an account investigation."
+            else "Explore transaction relationships generated by an account investigation."
         )
     )
 
-    section_heading("01", "Network Visualisation")
+    section_heading("01", "Interactive Transaction Network")
 
     if not investigated_id:
 
@@ -1446,10 +1644,6 @@ elif page == "Cluster Intelligence":
 
     else:
 
-        # IMPORTANT:
-        # Never load the shared JSON fallback here.
-        # Only show cluster results generated for this account.
-
         cluster_summary_account_id = st.session_state.get(
             "cluster_summary_account_id"
         )
@@ -1478,37 +1672,37 @@ elif page == "Cluster Intelligence":
 
             section_heading("01", "Cluster Overview")
 
-            col1, col2, col3, col4 = st.columns(4)
-
-            with col1:
-                metric_card(
+            metrics = [
+                (
                     "Connected Clusters",
                     cluster_data.get("total_connected_clusters", 0)
-                )
-
-            with col2:
-                metric_card(
+                ),
+                (
                     "Accounts in Clusters",
                     cluster_data.get("accounts_in_clusters", 0)
-                )
-
-            with col3:
-                metric_card(
+                ),
+                (
                     "Isolated Suspicious Accounts",
                     len(
                         cluster_data.get(
                             "isolated_suspicious_accounts", []
                         )
                     )
-                )
-
-            with col4:
-                metric_card(
+                ),
+                (
                     "Flagged by Both Models",
                     cluster_data.get(
                         "total_accounts_flagged_by_both_models", 0
                     )
                 )
+            ]
+
+            columns = st.columns(4)
+
+            for column, (label, value) in zip(columns, metrics):
+
+                with column:
+                    metric_card(label, value)
 
             section_heading("02", "Detected Clusters")
 
@@ -1529,12 +1723,14 @@ elif page == "Cluster Intelligence":
                         col_a, col_b = st.columns(2)
 
                         with col_a:
+
                             st.metric(
                                 "Accounts",
                                 cluster.get("account_count", 0)
                             )
 
                         with col_b:
+
                             st.metric(
                                 "Internal Transactions",
                                 cluster.get("transaction_count", 0)
@@ -1563,14 +1759,16 @@ elif page == "Cluster Intelligence":
 
                         else:
 
-                            st.info("No member account IDs were provided.")
-
-                        # Detailed files are currently named by cluster ID.
-                        # See note below regarding possible stale detailed files.
+                            st.info(
+                                "No member account IDs were provided."
+                            )
 
                         analysis_path = (
                             INVESTIGATION_DIR
-                            / f"cluster_analysis_{cluster_id}.json"
+                            / (
+                                f"cluster_analysis_{investigated_id}_"
+                                f"{cluster_id}.json"
+                            )
                         )
 
                         if analysis_path.exists():
@@ -1591,11 +1789,20 @@ elif page == "Cluster Intelligence":
 
                                     st.json(analysis)
 
-                                except (OSError, json.JSONDecodeError) as error:
+                                except (
+                                    OSError,
+                                    json.JSONDecodeError
+                                ) as error:
 
                                     st.error(
                                         f"Unable to load cluster analysis: {error}"
                                     )
+
+                        else:
+
+                            st.caption(
+                                "Detailed analysis file is not available."
+                            )
 
             else:
 
@@ -1614,9 +1821,7 @@ elif page == "Cluster Intelligence":
             if isolated_accounts:
 
                 st.dataframe(
-                    {
-                        "Account ID": isolated_accounts
-                    },
+                    {"Account ID": isolated_accounts},
                     hide_index=True,
                     use_container_width=True
                 )
@@ -1629,7 +1834,7 @@ elif page == "Cluster Intelligence":
 
             with st.container(border=True):
 
-                st.markdown("### ⓘ Cluster Interpretation")
+                st.markdown("### Cluster Interpretation")
 
                 st.write(
                     cluster_data.get(
@@ -1639,9 +1844,8 @@ elif page == "Cluster Intelligence":
                 )
 
             st.caption(
-                "Clusters represent connected accounts flagged by both "
-                "models within the current investigation's assessed account "
-                "set. They are candidate suspicious groups, not confirmed "
+                "Clusters represent candidate suspicious groups based "
+                "on the detection methodology. They are not confirmed "
                 "money-mule networks."
             )
 
@@ -1718,12 +1922,14 @@ elif page == "Investigation Reports":
 # FOOTER
 # ==========================================================
 
-st.divider()
+if page != "Command Centre":
 
-st.markdown("""
-<div class="footer">
-◈ MULETRACE &nbsp; | &nbsp;
-FINANCIAL CRIME INTELLIGENCE &nbsp; | &nbsp;
-IBM AMLSIM
-</div>
-""", unsafe_allow_html=True)
+    st.divider()
+
+    render_html("""
+    <div class="footer">
+        ◈ MULETRACE &nbsp; | &nbsp;
+        FINANCIAL CRIME INTELLIGENCE &nbsp; | &nbsp;
+        IBM AMLSIM
+    </div>
+    """)
