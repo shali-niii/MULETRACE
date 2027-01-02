@@ -33,6 +33,17 @@ REPORTS_DIR = BASE_DIR / "datasets" / "reports"
 
 
 # ==========================================================
+# SESSION STATE
+# ==========================================================
+
+if "sound_enabled" not in st.session_state:
+    st.session_state["sound_enabled"] = True
+
+if "main_navigation" not in st.session_state:
+    st.session_state["main_navigation"] = "Command Centre"
+
+
+# ==========================================================
 # HTML RENDERING
 # ==========================================================
 
@@ -476,6 +487,13 @@ div[class*="st-key-module_"] button:hover {
     overflow: hidden;
 }
 
+/* SOUND TOGGLE */
+
+.st-key-muletrace_sound_toggle label {
+    color: #A4D9B5 !important;
+    font-size: 12px;
+}
+
 /* FOOTER */
 
 .footer {
@@ -503,6 +521,74 @@ hr {
     .hero-symbol {
         display: none;
     }
+}
+
+</style>
+""")
+
+
+# ==========================================================
+# GLOBAL CURSOR
+# ==========================================================
+
+st.html("""
+<style>
+
+@media (hover: hover) and (pointer: fine) {
+
+    body,
+    button,
+    a,
+    input,
+    textarea,
+    select,
+    [role="button"] {
+        cursor: none !important;
+    }
+
+    #muletrace-cursor-dot {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 8px;
+        height: 8px;
+        background: #91D5A9;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 999999;
+        transform: translate(-50%, -50%);
+        box-shadow: 0 0 12px #79C69C;
+    }
+
+    #muletrace-cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 30px;
+        height: 30px;
+        border: 1px solid rgba(139, 201, 160, .7);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 999998;
+        transform: translate(-50%, -50%);
+        transition: width .2s, height .2s;
+    }
+
+    #muletrace-cursor-ring.hovering {
+        width: 46px;
+        height: 46px;
+        border-color: #91D5A9;
+        background: rgba(139, 201, 160, .05);
+    }
+}
+
+@media (hover: none), (pointer: coarse) {
+
+    #muletrace-cursor-dot,
+    #muletrace-cursor-ring {
+        display: none !important;
+    }
+
 }
 
 </style>
@@ -749,9 +835,6 @@ with st.sidebar:
         "Investigation Reports"
     ]
 
-    if "main_navigation" not in st.session_state:
-        st.session_state["main_navigation"] = "Command Centre"
-
     page = st.radio(
         "Navigation",
         page_options,
@@ -795,8 +878,280 @@ with st.sidebar:
     </div>
     """)
 
-    st.write("")
+    st.divider()
+
+    st.toggle(
+        "Interface Sounds",
+        key="sound_enabled",
+        help="Enable or mute MULETRACE interface sounds."
+    )
+
     st.caption("MULETRACE · v1.0")
+
+
+# ==========================================================
+# INTERACTION ENGINE
+# ==========================================================
+
+st.html("""
+<script>
+(function () {
+
+    const doc = window.document;
+
+    // ------------------------------------------
+    // CUSTOM CURSOR
+    // ------------------------------------------
+
+    if (!doc.getElementById("muletrace-cursor-dot")) {
+
+        const dot = doc.createElement("div");
+        dot.id = "muletrace-cursor-dot";
+
+        const ring = doc.createElement("div");
+        ring.id = "muletrace-cursor-ring";
+
+        doc.body.appendChild(dot);
+        doc.body.appendChild(ring);
+
+        let mouseX = 0;
+        let mouseY = 0;
+        let ringX = 0;
+        let ringY = 0;
+
+        doc.addEventListener("mousemove", function(e) {
+
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            dot.style.left = mouseX + "px";
+            dot.style.top = mouseY + "px";
+
+        });
+
+        function animateCursor() {
+
+            ringX += (mouseX - ringX) * 0.18;
+            ringY += (mouseY - ringY) * 0.18;
+
+            ring.style.left = ringX + "px";
+            ring.style.top = ringY + "px";
+
+            requestAnimationFrame(animateCursor);
+        }
+
+        animateCursor();
+
+        doc.addEventListener("mouseover", function(e) {
+
+            if (e.target.closest(
+                "button, a, input, textarea, [role='button']"
+            )) {
+                ring.classList.add("hovering");
+            }
+
+        });
+
+        doc.addEventListener("mouseout", function(e) {
+
+            if (e.target.closest(
+                "button, a, input, textarea, [role='button']"
+            )) {
+                ring.classList.remove("hovering");
+            }
+
+        });
+
+    }
+
+    // ------------------------------------------
+    // SOUND ENGINE
+    // ------------------------------------------
+
+    if (window.__muletraceAudioInitialized) return;
+
+    window.__muletraceAudioInitialized = true;
+
+    let audioContext = null;
+
+    function isSoundEnabled() {
+
+        const toggle = doc.querySelector(
+            ".st-key-sound_enabled input"
+        );
+
+        return toggle ? toggle.checked : true;
+    }
+
+    function playTone(
+        frequency,
+        duration,
+        volume = 0.025,
+        type = "sine"
+    ) {
+
+        if (!isSoundEnabled()) return;
+
+        try {
+
+            audioContext = audioContext ||
+                new (
+                    window.AudioContext ||
+                    window.webkitAudioContext
+                )();
+
+            if (audioContext.state === "suspended") {
+                audioContext.resume();
+            }
+
+            const oscillator = audioContext.createOscillator();
+            const gain = audioContext.createGain();
+
+            oscillator.type = type;
+
+            oscillator.frequency.setValueAtTime(
+                frequency,
+                audioContext.currentTime
+            );
+
+            gain.gain.setValueAtTime(
+                volume,
+                audioContext.currentTime
+            );
+
+            gain.gain.exponentialRampToValueAtTime(
+                0.001,
+                audioContext.currentTime + duration
+            );
+
+            oscillator.connect(gain);
+            gain.connect(audioContext.destination);
+
+            oscillator.start();
+
+            oscillator.stop(
+                audioContext.currentTime + duration
+            );
+
+        } catch (error) {
+            console.warn("MULETRACE audio unavailable:", error);
+        }
+    }
+
+    function clickSound() {
+        playTone(850, 0.055);
+    }
+
+    function navigationSound() {
+
+        playTone(520, 0.08);
+
+        setTimeout(function() {
+            playTone(760, 0.08);
+        }, 90);
+    }
+
+    function scanningSound() {
+
+        playTone(420, 0.15, 0.035);
+
+        setTimeout(function() {
+            playTone(620, 0.18, 0.03);
+        }, 130);
+
+        setTimeout(function() {
+            playTone(850, 0.20, 0.025);
+        }, 270);
+    }
+
+    function successSound() {
+
+        playTone(660, 0.12, 0.03);
+
+        setTimeout(function() {
+            playTone(880, 0.18, 0.03);
+        }, 140);
+    }
+
+    // ------------------------------------------
+    // BUTTON INTERACTIONS
+    // ------------------------------------------
+
+    doc.addEventListener("click", function(e) {
+
+        const button = e.target.closest("button");
+
+        if (!button) return;
+
+        const label = (
+            button.innerText || ""
+        ).trim().toLowerCase();
+
+        if (label.includes("initiate investigation")) {
+
+            scanningSound();
+
+        } else if (label.includes("explore module")) {
+
+            navigationSound();
+
+        } else if (label.includes("interface sounds")) {
+
+            // Keep the sound toggle silent.
+
+        } else {
+
+            clickSound();
+
+        }
+
+    });
+
+    // ------------------------------------------
+    // INVESTIGATION COMPLETION
+    // ------------------------------------------
+
+    let lastSuccess = 0;
+
+    const observer = new MutationObserver(function(mutations) {
+
+        if (!isSoundEnabled()) return;
+
+        for (const mutation of mutations) {
+
+            const text = (
+                mutation.target.textContent || ""
+            ).toLowerCase();
+
+            if (
+                text.includes("investigation completed") ||
+                text.includes("report generated successfully")
+            ) {
+
+                const now = Date.now();
+
+                if (now - lastSuccess > 3000) {
+
+                    successSound();
+                    lastSuccess = now;
+
+                }
+
+                break;
+            }
+        }
+
+    });
+
+    observer.observe(doc.body, {
+        childList: true,
+        subtree: true,
+        characterData: true
+    });
+
+})();
+</script>
+""", unsafe_allow_javascript=True)
 
 
 # ==========================================================
@@ -826,8 +1181,6 @@ if page != "Command Centre":
 
 if page == "Command Centre":
 
-    # HERO
-
     render_html("""
     <div class="hero">
 
@@ -855,8 +1208,6 @@ if page == "Command Centre":
 
     </div>
     """)
-
-    # EXPLORE MODULES
 
     section_heading("01", "Explore Intelligence Modules")
 
@@ -943,8 +1294,6 @@ if page == "Command Centre":
                 use_container_width=True
             )
 
-    # HOW IT WORKS
-
     section_heading("02", "How MULETRACE Works")
 
     st.caption(
@@ -1001,8 +1350,6 @@ if page == "Command Centre":
             </div>
             """)
 
-    # TECHNOLOGY
-
     section_heading("03", "Powered by Intelligence")
 
     technologies = [
@@ -1034,8 +1381,6 @@ if page == "Command Centre":
 
             </div>
             """)
-
-    # FOOTER
 
     render_html("""
     <div class="footer">
