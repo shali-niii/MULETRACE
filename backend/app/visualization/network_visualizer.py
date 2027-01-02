@@ -454,589 +454,150 @@ class NetworkVisualizer:
     # BUILD NETWORK
     # --------------------------------------------------
 
+    # Drawing every connected account produces an unreadable mass, so the
+    # picture shows only the most important direct counterparties.
+    MAX_PER_SIDE = 12
+
+    def rank_counterparties(self, edges, position):
+
+        totals = {}
+
+        for edge in edges:
+            other = str(edge[position])
+            if other == self.account_id:
+                continue
+            totals[other] = (
+                totals.get(other, 0) + self.get_transaction_amount(edge[2])
+            )
+
+        def priority(item):
+            colour = self.get_node_colour(item[0])
+            flags = {"#FF405D": 2, "#FF9F43": 1}.get(colour, 0)
+            return (flags, item[1])
+
+        return sorted(totals.items(), key=priority, reverse=True)
+
     def build_network(self):
 
-        print("\nBuilding intelligence network...")
-
-        # Select investigated account and assessed accounts
-        selected_accounts = set(
-            self.risk_data["account_id"].astype(str)
-        )
-
-        selected_accounts.add(self.account_id)
-
-        selected_nodes = [
-            node
-            for node in self.graph.nodes()
-            if str(node) in selected_accounts
-        ]
-
-        if self.account_id not in {
-            str(node) for node in selected_nodes
-        }:
-
+        if self.account_id not in self.graph:
             raise ValueError(
                 f"Investigated account {self.account_id} "
                 "does not exist in the transaction graph."
             )
 
-        subgraph = self.graph.subgraph(
-            selected_nodes
-        ).copy()
-
-        print(
-            "Selected accounts:",
-            subgraph.number_of_nodes()
+        senders = self.rank_counterparties(
+            self.graph.in_edges(self.account_id, data=True), 0
+        )
+        receivers = self.rank_counterparties(
+            self.graph.out_edges(self.account_id, data=True), 1
         )
 
-        print(
-            "Selected transactions:",
-            subgraph.number_of_edges()
-        )
-
-        # Calculate actual investigation summary
-        summary = self.get_investigation_summary(
-            subgraph
-        )
-
-        # --------------------------------------------------
-        # CREATE DARK NETWORK
-        # --------------------------------------------------
+        shown_in = dict(senders[:self.MAX_PER_SIDE])
+        shown_out = {
+            account: amount
+            for account, amount in receivers
+            if account not in shown_in
+        }
+        shown_out = dict(list(shown_out.items())[:self.MAX_PER_SIDE])
 
         network = Network(
-            height="100vh",
+            height="600px",
             width="100%",
             directed=True,
-            bgcolor="#090D16",
-            font_color="#E5EAF3",
-            notebook=False,
-            cdn_resources="in_line",
-            select_menu=False,
-            filter_menu=False
+            bgcolor="#FFFFFF",
+            font_color="#131C26",
+            cdn_resources="in_line"
         )
 
-        # --------------------------------------------------
-        # NETWORK PHYSICS AND APPEARANCE
-        # --------------------------------------------------
+        network.set_options(json.dumps({
+            "physics": {"enabled": False},
+            "interaction": {"hover": True, "zoomView": False}
+        }))
 
-        options = {
-
-            "nodes": {
-
-                "shape": "dot",
-
-                "borderWidth": 2,
-
-                "borderWidthSelected": 5,
-
-                "font": {
-                    "size": 14,
-                    "color": "#E5EAF3",
-                    "face": "Arial",
-                    "strokeWidth": 0
-                },
-
-                "shadow": {
-                    "enabled": True,
-                    "color": "rgba(0,0,0,0.65)",
-                    "size": 18,
-                    "x": 0,
-                    "y": 0
-                },
-
-                "scaling": {
-                    "min": 15,
-                    "max": 45
-                }
-            },
-
-            "edges": {
-
-                "width": 1.2,
-
-                "color": {
-                    "color": "rgba(125,145,175,0.30)",
-                    "highlight": "#62A8FF",
-                    "hover": "#62A8FF",
-                    "inherit": False
-                },
-
-                "arrows": {
-                    "to": {
-                        "enabled": True,
-                        "scaleFactor": 0.5
-                    }
-                },
-
-                "smooth": {
-                    "enabled": True,
-                    "type": "curvedCW",
-                    "roundness": 0.15
-                },
-
-                "selectionWidth": 2,
-                "hoverWidth": 2
-            },
-
-            "physics": {
-
-                "enabled": True,
-
-                "barnesHut": {
-                    "gravitationalConstant": -45000,
-                    "centralGravity": 0.25,
-                    "springLength": 180,
-                    "springConstant": 0.025,
-                    "damping": 0.12,
-                    "avoidOverlap": 0.5
-                },
-
-                "minVelocity": 0.75,
-
-                "stabilization": {
-                    "enabled": True,
-                    "iterations": 1000,
-                    "updateInterval": 100
-                }
-            },
-
-            "interaction": {
-
-                "hover": True,
-
-                "tooltipDelay": 150,
-
-                "navigationButtons": False,
-
-                "keyboard": True,
-
-                "multiselect": True,
-
-                "hideEdgesOnDrag": True,
-
-                "zoomView": True,
-
-                "dragView": True
-            }
-        }
-
-        network.set_options(
-            json.dumps(options)
-        )
-
-        # --------------------------------------------------
-        # ADD NODES
-        # --------------------------------------------------
-
-        for node in subgraph.nodes():
-
-            account_id = str(node)
-
-            colour = self.get_node_colour(
-                account_id
-            )
-
-            border = self.get_node_border(
-                account_id
-            )
-
-            information = self.get_node_information(
-                account_id
-            )
-
-            size = self.get_node_size(
-                account_id
-            )
-
+        def add(account_id, x, y, size):
+            colour = self.get_node_colour(account_id)
+            in_cluster = account_id in self.cluster_lookup
             network.add_node(
-
                 account_id,
-
                 label=account_id,
-
-                title=information,
-
+                title=self.get_node_information(account_id),
+                x=x,
+                y=y,
+                physics=False,
+                shape="dot",
                 size=size,
-
                 color={
                     "background": colour,
-                    "border": border["color"],
-                    "highlight": {
-                        "background": colour,
-                        "border": "#FFFFFF"
-                    },
-                    "hover": {
-                        "background": colour,
-                        "border": "#FFFFFF"
-                    }
+                    "border": "#7B3FC4" if in_cluster else colour
                 },
-
-                borderWidth=border["width"],
-
-                font={
-                    "size": 13,
-                    "color": "#E5EAF3",
-                    "face": "Arial",
-                    "strokeWidth": 0
-                },
-
-                shadow={
-                    "enabled": True,
-                    "color": colour,
-                    "size": 20,
-                    "x": 0,
-                    "y": 0
-                },
-
-                labelHighlightBold=True
+                borderWidth=4 if in_cluster else 1,
+                font={"size": 18, "color": "#131C26"}
             )
 
-        # --------------------------------------------------
-        # ADD TRANSACTION EDGES
-        # --------------------------------------------------
+        add(self.account_id, 0, 0, 34)
 
-        for source, target, key, data in subgraph.edges(
-            keys=True,
-            data=True
-        ):
+        largest = max(
+            list(shown_in.values()) + list(shown_out.values()) + [1]
+        )
 
-            edge_information = self.get_edge_information(
-                source,
-                target,
-                key,
-                data
-            )
+        for group, x, incoming in ((shown_in, -450, True),
+                                   (shown_out, 450, False)):
 
-            network.add_edge(
+            for index, (account_id, amount) in enumerate(group.items()):
 
-                str(source),
+                add(account_id, x, (index - (len(group) - 1) / 2) * 55, 13)
 
-                str(target),
+                source, target = (
+                    (account_id, self.account_id) if incoming
+                    else (self.account_id, account_id)
+                )
 
-                title=edge_information,
+                network.add_edge(
+                    source,
+                    target,
+                    title=f"{source} to {target}: {amount:,.2f} in total",
+                    width=1 + 5 * amount / largest,
+                    color="#9AA8B6"
+                )
 
-                arrows="to",
+        sender_total = len(senders)
+        receiver_total = len(receivers)
 
-                color={
-                    "color": "rgba(125,145,175,0.30)",
-                    "highlight": "#62A8FF",
-                    "hover": "#62A8FF"
-                },
-
-                width=1,
-
-                smooth={
-                    "enabled": True,
-                    "type": "curvedCW",
-                    "roundness": 0.15
-                }
-            )
-
-        # --------------------------------------------------
-        # CUSTOM DARK DASHBOARD INTERFACE
-        # --------------------------------------------------
-
-        custom_ui = f"""
-
+        header = f"""
         <style>
-
-            html, body {{
-                margin: 0;
-                padding: 0;
-                width: 100%;
-                height: 100%;
-                overflow: hidden;
-                background: #090D16;
-                font-family: Arial, sans-serif;
-            }}
-
-            #mynetwork {{
-                width: 100%;
-                height: 100vh;
-                background: #090D16;
-                border: none;
-            }}
-
-            .muletrace-header {{
-                position: fixed;
-                top: 22px;
-                left: 25px;
-                z-index: 9999;
-                background: rgba(17,24,39,0.97);
-                border: 1px solid #28364B;
-                border-radius: 10px;
-                padding: 14px 20px;
-                color: #E5EAF3;
-                box-shadow: 0 5px 25px rgba(0,0,0,0.4);
-                pointer-events: none;
-            }}
-
-            .muletrace-header h2 {{
-                margin: 0;
-                font-size: 22px;
-                letter-spacing: 1.5px;
-                color: #62A8FF;
-            }}
-
-            .muletrace-header p {{
-                margin: 6px 0 0;
-                font-size: 11px;
-                color: #8B9BB4;
-                letter-spacing: 1px;
-            }}
-
-            .investigation-summary {{
-                position: fixed;
-                top: 22px;
-                right: 25px;
-                z-index: 9999;
-                width: 255px;
-                padding: 17px 20px;
-                background: rgba(17,24,39,0.97);
-                border: 1px solid #28364B;
-                border-radius: 10px;
-                color: #E5EAF3;
-                box-shadow: 0 5px 25px rgba(0,0,0,0.4);
-                pointer-events: none;
-            }}
-
-            .summary-heading {{
-                color: #8293AD;
-                font-size: 11px;
-                font-weight: bold;
-                letter-spacing: 1.5px;
-                margin-bottom: 12px;
-            }}
-
-            .summary-row {{
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-                gap: 12px;
-                padding: 9px 0;
-                border-bottom: 1px solid #28364B;
-                font-size: 11px;
-            }}
-
-            .summary-row strong {{
-                color: #62A8FF;
-                text-align: right;
-            }}
-
-            .muletrace-legend {{
-                position: fixed;
-                bottom: 25px;
-                right: 25px;
-                z-index: 9999;
-                background: rgba(17,24,39,0.97);
-                border: 1px solid #28364B;
-                border-radius: 10px;
-                padding: 15px 20px;
-                color: #DCE5F2;
-                font-size: 12px;
-                line-height: 2;
-                box-shadow: 0 5px 25px rgba(0,0,0,0.4);
-                pointer-events: none;
-            }}
-
-            .legend-heading {{
-                font-size: 11px;
-                color: #8293AD;
-                letter-spacing: 1.5px;
-                margin-bottom: 8px;
-                font-weight: bold;
-            }}
-
-            .legend-item {{
-                white-space: nowrap;
-            }}
-
-            .legend-dot {{
-                display: inline-block;
-                width: 9px;
-                height: 9px;
-                border-radius: 50%;
-                margin-right: 9px;
-            }}
-
-            .legend-border {{
-                display: inline-block;
-                width: 9px;
-                height: 9px;
-                border: 2px solid #B66CFF;
-                border-radius: 50%;
-                margin-right: 9px;
-            }}
-
-            .muletrace-footer {{
-                position: fixed;
-                bottom: 20px;
-                left: 25px;
-                z-index: 9999;
-                color: #68768C;
-                font-size: 11px;
-                letter-spacing: 1px;
-                pointer-events: none;
-            }}
-
+            body {{ margin: 0; font-family: Arial, sans-serif; color: #131C26; }}
+            .card {{ border: 0; }}
+            #mynetwork {{ border: 0 !important; }}
+            .key {{ padding: 10px 14px; font-size: 13px; line-height: 1.7; }}
+            .dot {{ display: inline-block; width: 10px; height: 10px;
+                    border-radius: 50%; margin: 0 5px 0 14px; }}
         </style>
-
-        <div class="muletrace-header">
-            <h2>MULETRACE</h2>
-            <p>FINANCIAL CRIME INTELLIGENCE NETWORK</p>
+        <div class="key">
+            <b>Account {self.account_id}</b>: showing
+            {len(shown_in)} of {sender_total} senders (left) and
+            {len(shown_out)} of {receiver_total} receivers (right).
+            Flagged accounts are picked first, then the largest amounts.<br>
+            <span class="dot" style="background:#2589FF;margin-left:0"></span>Investigated
+            <span class="dot" style="background:#FF405D"></span>Flagged by both models
+            <span class="dot" style="background:#FF9F43"></span>Flagged by one
+            <span class="dot" style="background:#42D392"></span>Not flagged
+            <span class="dot" style="background:#8993A4"></span>Not assessed
+            <span class="dot" style="border:2px solid #7B3FC4;width:8px;height:8px"></span>In a suspicious cluster
         </div>
-
-        <div class="investigation-summary">
-
-            <div class="summary-heading">
-                INVESTIGATION SUMMARY
-            </div>
-
-            <div class="summary-row">
-                <span>Investigated Account</span>
-                <strong>{summary['investigated_account']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Connected Accounts</span>
-                <strong>{summary['connected_accounts']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Transactions</span>
-                <strong>{summary['transactions']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Suspicious Clusters</span>
-                <strong>{summary['suspicious_clusters']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Cluster Members</span>
-                <strong>{summary['cluster_members']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Flagged by Both Models</span>
-                <strong>{summary['flagged_by_both']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Flagged by One Model</span>
-                <strong>{summary['flagged_by_one']}</strong>
-            </div>
-
-            <div class="summary-row">
-                <span>Total Transaction Amount</span>
-                <strong>{summary['total_transaction_amount']:,.2f}</strong>
-            </div>
-
-        </div>
-
-        <div class="muletrace-legend">
-
-            <div class="legend-heading">
-                NETWORK LEGEND
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-dot" style="background:#2589FF;"></span>
-                Investigated Account
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-dot" style="background:#FF405D;"></span>
-                Flagged by Both Models
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-dot" style="background:#FF9F43;"></span>
-                Flagged by One Model
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-dot" style="background:#42D392;"></span>
-                Not Flagged
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-dot" style="background:#8993A4;"></span>
-                No Risk Assessment
-            </div>
-
-            <div class="legend-item">
-                <span class="legend-border"></span>
-                Suspicious Cluster Member
-            </div>
-
-            <div style="
-                margin-top:8px;
-                border-top:1px solid #28364B;
-                padding-top:8px;
-                color:#8293AD;
-                font-size:10px;
-            ">
-                → Transaction direction
-            </div>
-
-        </div>
-
-        <div class="muletrace-footer">
-            MULETRACE / NETWORK INVESTIGATION / AMLSIM
-        </div>
-
         """
-
-        # --------------------------------------------------
-        # SAVE HTML
-        # --------------------------------------------------
 
         output_file = (
             self.output_dir
             / f"network_visualization_{self.account_id}.html"
         )
 
-        network.save_graph(
-            str(output_file)
+        html_content = network.generate_html().replace(
+            "<body>", "<body>" + header, 1
         )
 
-        with open(
-            output_file,
-            "r",
-            encoding="utf-8"
-        ) as file:
+        output_file.write_text(html_content, encoding="utf-8")
 
-            html_content = file.read()
-
-        html_content = html_content.replace(
-            "</body>",
-            custom_ui + "\n</body>"
-        )
-
-        with open(
-            output_file,
-            "w",
-            encoding="utf-8"
-        ) as file:
-
-            file.write(html_content)
-
-        # --------------------------------------------------
-        # FINAL OUTPUT
-        # --------------------------------------------------
-
-        print("\nMULETRACE Intelligence Network generated!")
-
-        print("Nodes:", subgraph.number_of_nodes())
-        print("Edges:", subgraph.number_of_edges())
-
-        print("\nINVESTIGATION SUMMARY")
-
-        for key, value in summary.items():
-            print(f"{key}: {value}")
-
-        print("\nSaved to:", output_file)
+        print("Saved to:", output_file)
 
         return output_file
 
