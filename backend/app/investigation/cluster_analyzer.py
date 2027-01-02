@@ -4,6 +4,11 @@ import pandas as pd
 
 from pathlib import Path
 from collections import Counter
+from itertools import islice
+
+
+# Dense clusters can hold millions of cycles, which exhausts memory.
+MAX_CYCLES = 1000
 
 
 class ClusterAnalyzer:
@@ -254,8 +259,10 @@ class ClusterAnalyzer:
             )
 
         cycles = list(
-            nx.simple_cycles(internal_graph)
+            islice(nx.simple_cycles(internal_graph), MAX_CYCLES + 1)
         )
+        truncated = len(cycles) > MAX_CYCLES
+        cycles = cycles[:MAX_CYCLES]
 
         return {
 
@@ -274,6 +281,9 @@ class ClusterAnalyzer:
             ),
 
             "directed_cycle_count": len(cycles),
+
+            # True means the count above is a lower bound
+            "directed_cycles_truncated": truncated,
 
             "directed_cycles": cycles
 

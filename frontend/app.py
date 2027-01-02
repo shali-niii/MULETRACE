@@ -60,469 +60,50 @@ def render_html(html):
 
 render_html("""
 <style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
 
-.stApp {
-    background: #090F0C;
-    color: #E5EAE7;
-}
+.stApp { background:#EDF0F2; color:#131C26; font-family:'IBM Plex Sans',sans-serif; }
+.block-container { max-width:1300px; padding:2.5rem 3rem; }
+h1,h2,h3,h4,.page-title,.section-heading,.hero-title,.brand {
+    font-family:'IBM Plex Sans Condensed',sans-serif; color:#131C26 !important; }
+#MainMenu, footer, [data-testid="stToolbarActions"] { visibility:hidden; }
+[data-testid="stHeader"] { background:transparent; }
 
-.block-container {
-    max-width: 1550px;
-    padding: 2rem 3rem;
-}
-
-h1, h2, h3, h4 {
-    color: #E5EAE7 !important;
-}
-
-p, label, li {
-    color: #B9C7BF;
-}
-
-[data-testid="stHeader"] {
-    background: transparent;
-}
-
-[data-testid="stToolbar"] {
-    visibility: hidden;
-}
-
-#MainMenu, footer {
-    visibility: hidden;
-}
-
-/* SIDEBAR */
-
-[data-testid="stSidebar"] {
-    background: #0D1712;
-    border-right: 1px solid #294635;
-    min-width: 270px;
-    max-width: 270px;
-}
-
-[data-testid="stSidebar"] > div:first-child {
-    padding: 2rem 1.2rem;
-}
-
-[data-testid="stSidebar"] hr {
-    border-color: #294635;
-    margin: 24px 0;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label {
-    color: #AAB9B0;
-    font-size: 13px;
-    padding: 9px;
-    border-radius: 7px;
-}
-
-[data-testid="stSidebar"] [data-testid="stRadio"] label:hover {
-    background: #192B20;
-    color: #A2D8BD;
-}
-
+[data-testid="stSidebar"] { background:#131C26; }
+[data-testid="stSidebar"] p, [data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span { color:#DCE3EA; }
+[data-testid="stSidebar"] [data-testid="stRadio"] label { padding:8px 10px; width:100%; }
 [data-testid="stSidebar"] [data-testid="stRadio"] label:has(input:checked) {
-    background: #1B3024;
-    color: #A2D8BD !important;
-    border-left: 3px solid #79C69C;
+    background:#263445; box-shadow:inset 3px 0 0 #FF7A66; }
+.brand { font-size:28px; font-weight:700; color:#FFFFFF !important; }
+.side-note { font-size:13px; color:#A9B6C3; margin-top:4px; }
+
+.page-title { font-size:36px; font-weight:700; }
+.page-description { color:#4A5968; font-size:16px; margin:4px 0 20px; }
+.section-heading { font-size:22px; font-weight:700; margin:34px 0 14px;
+    padding-bottom:8px; border-bottom:2px solid #131C26; }
+
+.hero-title { font-size:46px; font-weight:700; line-height:1.08; max-width:760px; }
+.hero-description { font-size:17px; color:#3D4B59; max-width:700px; margin-top:12px; }
+.flow { background:#FFFFFF; border-top:3px solid #131C26; padding:18px; margin:18px 0; }
+.flow svg { width:100%; height:auto; display:block; }
+.flow text { font-family:'IBM Plex Sans',sans-serif; fill:#131C26; }
+
+.metric-card, [data-testid="stMetric"] { background:#FFFFFF; padding:14px 16px;
+    border-top:3px solid #131C26; }
+.metric-label { font-size:14px; color:#4A5968; }
+.metric-value { font-size:32px; font-weight:600; }
+.model-probability { font-size:40px; font-weight:600; margin-bottom:8px; }
+.status-flagged, .status-not-flagged { display:inline-block; padding:4px 12px;
+    font-size:13px; font-weight:600; border-radius:3px; }
+.status-flagged { background:#C5301F; color:#FFFFFF; }
+.status-not-flagged { background:#DDE3E8; color:#131C26; }
+.footer { color:#5B6977; font-size:13px; padding:20px 0; }
+
+@media (max-width:900px) {
+    .block-container { padding:1.2rem; }
+    .hero-title { font-size:32px; }
 }
-
-[data-testid="stSidebar"] [data-testid="stRadio"] input {
-    accent-color: #83B8A1;
-}
-
-/* BRAND */
-
-.brand-title {
-    color: #EDF4EF;
-    font-size: 43px;
-    font-weight: 850;
-    letter-spacing: 6px;
-    line-height: 1.2;
-}
-
-.brand-subtitle {
-    color: #82B99A;
-    font-size: 10px;
-    letter-spacing: 3px;
-    margin-top: 10px;
-    margin-bottom: 35px;
-}
-
-/* HEADINGS */
-
-.page-title {
-    font-size: 29px;
-    font-weight: 750;
-    color: #E5EAE7;
-    margin-top: 12px;
-    margin-bottom: 5px;
-}
-
-.page-description {
-    font-size: 13px;
-    color: #84958B;
-    margin-bottom: 25px;
-}
-
-.section-heading {
-    color: #E7ECE9;
-    font-size: 18px;
-    font-weight: 750;
-    border-left: 4px solid #76C394;
-    padding: 8px 0 8px 13px;
-    margin-top: 28px;
-    margin-bottom: 20px;
-}
-
-/* WELCOME HERO */
-
-.hero {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(120deg, #14271C, #0E1913 70%);
-    border: 1px solid #365B43;
-    border-radius: 18px;
-    padding: 55px 48px;
-    margin-top: 15px;
-    margin-bottom: 35px;
-}
-
-.hero-eyebrow {
-    color: #8BC9A0;
-    font-size: 10px;
-    font-weight: 750;
-    letter-spacing: 3px;
-    margin-bottom: 20px;
-}
-
-.hero-title {
-    color: #F0F5F1;
-    font-size: 47px;
-    font-weight: 850;
-    line-height: 1.15;
-    letter-spacing: -1px;
-}
-
-.hero-title span {
-    color: #8BC9A0;
-}
-
-.hero-description {
-    color: #A6B6AB;
-    font-size: 14px;
-    line-height: 1.9;
-    max-width: 650px;
-    margin-top: 20px;
-}
-
-.hero-symbol {
-    position: absolute;
-    right: 55px;
-    top: 48px;
-    color: #477A57;
-    font-size: 145px;
-    opacity: 0.35;
-}
-
-.hero-tag {
-    display: inline-block;
-    color: #A4D9B5;
-    background: #1B3524;
-    border: 1px solid #426D4E;
-    border-radius: 30px;
-    padding: 8px 14px;
-    font-size: 10px;
-    letter-spacing: 1.5px;
-    margin-bottom: 22px;
-}
-
-/* MODULE CARDS */
-
-.module-card {
-    background: linear-gradient(145deg, #17251C, #101A14);
-    border: 1px solid #304C38;
-    border-radius: 13px;
-    padding: 23px;
-    min-height: 190px;
-    transition: all 0.25s ease;
-}
-
-.module-card:hover {
-    background: #1B3022;
-    border-color: #79B98A;
-    transform: translateY(-4px);
-}
-
-.module-icon {
-    color: #8BC9A0;
-    font-size: 30px;
-    margin-bottom: 15px;
-}
-
-.module-title {
-    color: #E5EAE7;
-    font-size: 17px;
-    font-weight: 750;
-    margin-bottom: 10px;
-}
-
-.module-description {
-    color: #89998F;
-    font-size: 12px;
-    line-height: 1.8;
-    min-height: 48px;
-}
-
-.module-arrow {
-    color: #8BC9A0;
-    font-size: 11px;
-    font-weight: 750;
-    letter-spacing: 1px;
-    margin-top: 18px;
-}
-
-/* WORKFLOW */
-
-.workflow-card {
-    background: #121D16;
-    border: 1px solid #2D4835;
-    border-radius: 12px;
-    padding: 21px;
-    min-height: 145px;
-}
-
-.workflow-number {
-    color: #76B88B;
-    font-size: 11px;
-    letter-spacing: 2px;
-    font-weight: 750;
-}
-
-.workflow-title {
-    color: #E5EAE7;
-    font-size: 16px;
-    font-weight: 750;
-    margin-top: 13px;
-}
-
-.workflow-description {
-    color: #89998F;
-    font-size: 11px;
-    line-height: 1.7;
-    margin-top: 8px;
-}
-
-/* TECHNOLOGY */
-
-.tech-card {
-    background: #131F17;
-    border: 1px solid #2C4533;
-    border-radius: 10px;
-    padding: 17px;
-    text-align: center;
-}
-
-.tech-name {
-    color: #A4D9B5;
-    font-size: 13px;
-    font-weight: 750;
-}
-
-.tech-description {
-    color: #84958B;
-    font-size: 10px;
-    margin-top: 7px;
-}
-
-/* METRICS */
-
-.metric-card {
-    background: linear-gradient(145deg, #17251C, #111B15);
-    border: 1px solid #294635;
-    border-radius: 13px;
-    padding: 23px;
-    min-height: 135px;
-}
-
-.metric-label {
-    color: #8FA398;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1.4px;
-    text-transform: uppercase;
-}
-
-.metric-value {
-    color: #A2D8BD;
-    font-size: 32px;
-    font-weight: 800;
-    margin-top: 13px;
-}
-
-/* CONTAINERS */
-
-[data-testid="stVerticalBlockBorderWrapper"] {
-    background: #111B15;
-    border-color: #294635 !important;
-    border-radius: 12px;
-}
-
-/* MODEL CARDS */
-
-.st-key-model-random-forest,
-.st-key-model-xgboost {
-    margin-bottom: 12px;
-}
-
-.model-probability {
-    color: #91D5A9;
-    font-size: 30px;
-    font-weight: 800;
-    margin-bottom: 8px;
-}
-
-/* BADGES */
-
-.status-not-flagged {
-    display: inline-block;
-    background: #183324;
-    color: #91D5A9;
-    border: 1px solid #39714D;
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-.status-flagged {
-    display: inline-block;
-    background: #38201D;
-    color: #E78A7E;
-    border: 1px solid #82443C;
-    border-radius: 20px;
-    padding: 6px 12px;
-    font-size: 10px;
-    font-weight: 700;
-}
-
-/* PANELS */
-
-.panel-title {
-    color: #DCE9DF;
-    font-size: 12px;
-    font-weight: 750;
-    letter-spacing: 1.2px;
-    padding-bottom: 13px;
-    border-bottom: 1px solid #294635;
-    margin-bottom: 16px;
-}
-
-/* BUTTONS */
-
-.stButton > button {
-    background: linear-gradient(110deg, #326849, #4B9167);
-    color: #F1F5F2;
-    border: 1px solid #5C9C73;
-    border-radius: 7px;
-    font-weight: 700;
-    padding: 9px 17px;
-    transition: 0.2s ease;
-}
-
-.stButton > button:hover {
-    background: #83B8A1;
-    color: #0D1411;
-    border-color: #83B8A1;
-}
-
-/* MODULE BUTTONS */
-
-div[class*="st-key-module_"] button {
-    width: 100%;
-    text-align: left;
-    background: #17271D;
-    border: 1px solid #365A41;
-    color: #A8D9B6;
-    min-height: 43px;
-}
-
-div[class*="st-key-module_"] button:hover {
-    background: #294B32;
-    color: white;
-}
-
-/* INPUTS */
-
-.stTextInput input {
-    background: #142019;
-    color: #E5EAE7;
-    border: 1px solid #385543;
-    border-radius: 7px;
-}
-
-/* METRICS */
-
-[data-testid="stMetric"] {
-    background: #15221A;
-    border: 1px solid #294635;
-    border-radius: 9px;
-    padding: 13px;
-}
-
-[data-testid="stMetricLabel"] {
-    color: #94A69A;
-}
-
-[data-testid="stMetricValue"] {
-    color: #A2D8BD;
-    font-weight: 750;
-}
-
-/* DATAFRAMES */
-
-[data-testid="stDataFrame"] {
-    border: 1px solid #294635;
-    border-radius: 9px;
-    overflow: hidden;
-}
-
-/* SOUND TOGGLE */
-
-.st-key-muletrace_sound_toggle label {
-    color: #A4D9B5 !important;
-    font-size: 12px;
-}
-
-/* FOOTER */
-
-.footer {
-    text-align: center;
-    color: #77857D;
-    font-size: 10px;
-    letter-spacing: 2px;
-    padding: 25px;
-    margin-top: 25px;
-}
-
-hr {
-    border-color: #263B30;
-}
-
-@media (max-width: 900px) {
-    .block-container {
-        padding: 1.2rem;
-    }
-
-    .hero-title {
-        font-size: 32px;
-    }
-
-    .hero-symbol {
-        display: none;
-    }
-}
-
 </style>
 """)
 
@@ -552,12 +133,12 @@ st.html("""
         left: 0;
         width: 8px;
         height: 8px;
-        background: #91D5A9;
+        background: #2438A8;
         border-radius: 50%;
         pointer-events: none;
         z-index: 999999;
         transform: translate(-50%, -50%);
-        box-shadow: 0 0 12px #79C69C;
+        box-shadow: 0 0 12px #2438A8;
     }
 
     #muletrace-cursor-ring {
@@ -566,7 +147,7 @@ st.html("""
         left: 0;
         width: 30px;
         height: 30px;
-        border: 1px solid rgba(139, 201, 160, .7);
+        border: 1px solid rgba(36, 56, 168, .75);
         border-radius: 50%;
         pointer-events: none;
         z-index: 999998;
@@ -577,8 +158,8 @@ st.html("""
     #muletrace-cursor-ring.hovering {
         width: 46px;
         height: 46px;
-        border-color: #91D5A9;
-        background: rgba(139, 201, 160, .05);
+        border-color: #2438A8;
+        background: rgba(36, 56, 168, .08);
     }
 }
 
@@ -627,14 +208,7 @@ def metric_card(label, value):
 
 def section_heading(number, title):
 
-    render_html(f"""
-    <div class="section-heading">
-        <span style="color:#83B8A1;font-size:13px;">
-            {number} /
-        </span>
-        {title}
-    </div>
-    """)
+    render_html(f'<div class="section-heading">{title}</div>')
 
 
 def page_heading(title, description):
@@ -781,6 +355,63 @@ def display_shap_explanations(explanations):
 
 
 # ==========================================================
+# FEATURED ACCOUNT FLOW (drawn from the real transactions)
+# ==========================================================
+
+FEATURED_ACCOUNT = 9987
+
+
+@st.cache_data
+def featured_flow(account_id):
+
+    tx = pd.read_csv(
+        BASE_DIR / "datasets" / "synthetic" / "combined"
+        / "20K_fanin200cycle200" / "transactions.csv"
+    )
+    incoming = tx[tx["targetNodeId"] == account_id]
+    outgoing = tx[tx["sourceNodeId"] == account_id]
+    senders = incoming.groupby("sourceNodeId")["value"].sum()
+    receivers = outgoing.groupby("targetNodeId")["value"].sum()
+
+    def side(values, x, colour):
+        ordered = values.sort_values(ascending=False).tolist()
+        step = 360 / max(len(ordered), 1)
+        parts = []
+        for i, amount in enumerate(ordered):
+            y = 40 + step * (i + 0.5)
+            width = 0.4 + 2.2 * amount / max(ordered)
+            mid = (x + 500) / 2
+            parts.append(
+                f'<path d="M{x} {y:.1f} C{mid} {y:.1f} {mid} 220 500 220" '
+                f'fill="none" stroke="{colour}" stroke-opacity="0.45" '
+                f'stroke-width="{width:.2f}"/>'
+                f'<circle cx="{x}" cy="{y:.1f}" r="1.8" fill="{colour}"/>'
+            )
+        return "".join(parts)
+
+    svg = (
+        '<svg viewBox="0 0 1000 420" role="img" '
+        f'aria-label="Money flow through account {account_id}">'
+        + side(senders, 120, "#2438A8")
+        + side(receivers, 880, "#C5301F")
+        + '<circle cx="500" cy="220" r="48" fill="#131C26"/>'
+        + f'<text x="500" y="226" text-anchor="middle" font-size="18" '
+        f'font-weight="600" style="fill:#fff">{account_id}</text>'
+        + f'<text x="120" y="20" text-anchor="middle" font-size="15">'
+        f'{len(senders)} senders</text>'
+        + f'<text x="880" y="20" text-anchor="middle" font-size="15">'
+        f'{len(receivers)} receivers</text></svg>'
+    )
+
+    return svg, len(senders), len(receivers), incoming["value"].sum(), outgoing["value"].sum()
+
+
+def open_featured():
+    st.session_state["investigation_account_input"] = str(FEATURED_ACCOUNT)
+    navigate_to("Account Investigation")
+
+
+# ==========================================================
 # NAVIGATION CALLBACK
 # ==========================================================
 
@@ -795,37 +426,11 @@ def navigate_to(destination):
 with st.sidebar:
 
     render_html("""
-    <div style="
-        color:#E8EFEB;
-        font-size:25px;
-        font-weight:850;
-        letter-spacing:2px;
-    ">
-        ◈ MULETRACE
-    </div>
-
-    <div style="
-        color:#83B8A1;
-        font-size:9px;
-        letter-spacing:2px;
-        margin-top:6px;
-    ">
-        FINANCIAL CRIME INTELLIGENCE
-    </div>
+    <div class="brand">MULETRACE</div>
+    <div class="side-note">Money-mule network investigation</div>
     """)
 
     st.divider()
-
-    render_html("""
-    <div style="
-        color:#71877A;
-        font-size:9px;
-        letter-spacing:2px;
-        margin-bottom:10px;
-    ">
-        INTELLIGENCE WORKSPACE
-    </div>
-    """)
 
     page_options = [
         "Command Centre",
@@ -844,49 +449,13 @@ with st.sidebar:
 
     st.divider()
 
-    render_html("""
-    <div style="
-        background:#142019;
-        border:1px solid #294635;
-        border-radius:10px;
-        padding:17px;
-    ">
-        <div style="
-            color:#83B8A1;
-            font-size:9px;
-            letter-spacing:2px;
-        ">
-            DATA SOURCE
-        </div>
-
-        <div style="
-            color:#E5EAE7;
-            font-size:15px;
-            font-weight:700;
-            margin-top:12px;
-        ">
-            IBM AMLSim
-        </div>
-
-        <div style="
-            color:#84958B;
-            font-size:10px;
-            margin-top:5px;
-        ">
-            Synthetic transaction dataset
-        </div>
-    </div>
-    """)
-
-    st.divider()
+    st.caption("Data: IBM AMLSim, synthetic transactions")
 
     st.toggle(
         "Interface Sounds",
         key="sound_enabled",
         help="Enable or mute MULETRACE interface sounds."
     )
-
-    st.caption("MULETRACE · v1.0")
 
 
 # ==========================================================
@@ -1091,7 +660,7 @@ st.html("""
 
             scanningSound();
 
-        } else if (label.includes("explore module")) {
+        } else if (label.includes("investigate account")) {
 
             navigationSound();
 
@@ -1155,242 +724,38 @@ st.html("""
 
 
 # ==========================================================
-# GLOBAL HEADER
-# ==========================================================
-
-if page != "Command Centre":
-
-    render_html("""
-    <div class="status-pill">
-        ● INTELLIGENCE SYSTEM OPERATIONAL
-    </div>
-
-    <div class="brand-title">
-        MULETRACE
-    </div>
-
-    <div class="brand-subtitle">
-        FINANCIAL CRIME INVESTIGATION & NETWORK INTELLIGENCE
-    </div>
-    """)
-
-
-# ==========================================================
 # COMMAND CENTRE — WELCOME PAGE
 # ==========================================================
 
 if page == "Command Centre":
 
-    render_html("""
-    <div class="hero">
+    svg, n_in, n_out, money_in, money_out = featured_flow(FEATURED_ACCOUNT)
 
-        <div class="hero-symbol">◈</div>
-
-        <div class="hero-eyebrow">
-            FINANCIAL CRIME INTELLIGENCE PLATFORM
-        </div>
-
-        <div class="hero-tag">
-            ◉ INTELLIGENCE. ANALYSIS. DISCOVERY.
-        </div>
-
-        <div class="hero-title">
-            See the connections.<br>
-            <span>Uncover the networks.</span>
-        </div>
-
-        <div class="hero-description">
-            Welcome to MULETRACE — an intelligent financial crime
-            investigation platform designed to identify suspicious
-            transaction patterns, analyse connected accounts and
-            uncover potential coordinated money-mule networks.
-        </div>
-
-    </div>
+    render_html(f"""
+    <div class="hero-title">{n_in} accounts paid into one.
+    It paid out to {n_out}.</div>
+    <div class="hero-description">Account {FEATURED_ACCOUNT} received
+    {money_in:,.0f} and sent {money_out:,.0f} in this synthetic dataset.
+    MULETRACE scores accounts like it, traces where the money went and
+    explains why.</div>
     """)
 
-    section_heading("01", "Explore Intelligence Modules")
+    # SVG goes through st.markdown because st.html strips SVG elements
+    st.markdown(f'<div class="flow">{svg}</div>', unsafe_allow_html=True)
 
-    st.caption(
-        "Choose a module to begin exploring the MULETRACE platform."
+    st.button(
+        f"Investigate account {FEATURED_ACCOUNT}",
+        key="open_featured",
+        type="primary",
+        on_click=open_featured
     )
 
-    module_data = [
-        {
-            "icon": "◈",
-            "title": "Account Investigation",
-            "description": (
-                "Investigate individual accounts, evaluate model-based "
-                "risk and understand transaction behaviour."
-            ),
-            "destination": "Account Investigation",
-            "key": "module_account"
-        },
-        {
-            "icon": "⌘",
-            "title": "Network Intelligence",
-            "description": (
-                "Visualise transaction relationships, trace fund flows "
-                "and explore connected account networks."
-            ),
-            "destination": "Network Intelligence",
-            "key": "module_network"
-        },
-        {
-            "icon": "⬡",
-            "title": "Cluster Intelligence",
-            "description": (
-                "Explore connected suspicious groups and examine "
-                "potential coordinated transaction activity."
-            ),
-            "destination": "Cluster Intelligence",
-            "key": "module_cluster"
-        },
-        {
-            "icon": "▤",
-            "title": "Investigation Reports",
-            "description": (
-                "Access structured investigation findings and "
-                "download generated PDF reports."
-            ),
-            "destination": "Investigation Reports",
-            "key": "module_reports"
-        }
-    ]
-
-    columns = st.columns(2, gap="large")
-
-    for index, module in enumerate(module_data):
-
-        with columns[index % 2]:
-
-            render_html(f"""
-            <div class="module-card">
-
-                <div class="module-icon">
-                    {module["icon"]}
-                </div>
-
-                <div class="module-title">
-                    {module["title"]}
-                </div>
-
-                <div class="module-description">
-                    {module["description"]}
-                </div>
-
-                <div class="module-arrow">
-                    EXPLORE MODULE
-                </div>
-
-            </div>
-            """)
-
-            st.button(
-                "Explore Module →",
-                key=module["key"],
-                on_click=navigate_to,
-                args=(module["destination"],),
-                use_container_width=True
-            )
-
-    section_heading("02", "How MULETRACE Works")
-
     st.caption(
-        "An integrated approach to financial crime investigation."
+        "Line thickness shows the amount transferred. A busy account is a "
+        "lead to examine, not proof of money-mule activity. This picture "
+        "covers every time step; the risk models use a shorter window, so "
+        "their counts are lower."
     )
-
-    workflow = [
-        (
-            "01",
-            "IDENTIFY",
-            "Identify potentially suspicious accounts through behavioural signals."
-        ),
-        (
-            "02",
-            "ANALYSE",
-            "Evaluate account activity using machine-learning risk models."
-        ),
-        (
-            "03",
-            "CONNECT",
-            "Map transaction relationships and discover connected networks."
-        ),
-        (
-            "04",
-            "INVESTIGATE",
-            "Examine suspicious patterns and generate explainable findings."
-        )
-    ]
-
-    workflow_columns = st.columns(4, gap="medium")
-
-    for column, (number, title, description) in zip(
-        workflow_columns,
-        workflow
-    ):
-
-        with column:
-
-            render_html(f"""
-            <div class="workflow-card">
-
-                <div class="workflow-number">
-                    STEP {number}
-                </div>
-
-                <div class="workflow-title">
-                    {title}
-                </div>
-
-                <div class="workflow-description">
-                    {description}
-                </div>
-
-            </div>
-            """)
-
-    section_heading("03", "Powered by Intelligence")
-
-    technologies = [
-        ("Random Forest", "Machine-learning risk assessment"),
-        ("XGBoost", "Predictive account classification"),
-        ("Graph Analytics", "Transaction network analysis"),
-        ("SHAP", "Model explainability")
-    ]
-
-    tech_columns = st.columns(4, gap="medium")
-
-    for column, (name, description) in zip(
-        tech_columns,
-        technologies
-    ):
-
-        with column:
-
-            render_html(f"""
-            <div class="tech-card">
-
-                <div class="tech-name">
-                    {name}
-                </div>
-
-                <div class="tech-description">
-                    {description}
-                </div>
-
-            </div>
-            """)
-
-    render_html("""
-    <div class="footer">
-        ◈ MULETRACE
-        <br><br>
-        SEE THE CONNECTIONS. UNCOVER THE NETWORKS.
-        <br><br>
-        FINANCIAL CRIME INTELLIGENCE · IBM AMLSIM
-    </div>
-    """)
 
 
 # ==========================================================
@@ -1408,7 +773,7 @@ elif page == "Account Investigation":
 
     account_id_input = st.text_input(
         "Account ID",
-        placeholder="Enter account ID, e.g. 1052",
+        placeholder="Enter account ID, e.g. 9987",
         key="investigation_account_input"
     )
 
@@ -1476,31 +841,46 @@ elif page == "Account Investigation":
 
                     # CLUSTER DETECTION
 
-                    with st.spinner(
-                        "Detecting suspicious account clusters..."
-                    ):
+                    # With no connected accounts, no new risk file is
+                    # written, so the detector would read the previous one.
+                    if result["connected_account_risk"].empty:
 
-                        from backend.app.detection.cluster_detector import (
-                            SuspiciousClusterDetector
-                        )
-
-                        detector = SuspiciousClusterDetector()
-
-                        cluster_df, cluster_summary = (
-                            detector.detect_clusters()
-                        )
-
-                        st.session_state[
-                            "cluster_summary"
-                        ] = cluster_summary
-
+                        cluster_df = None
+                        st.session_state["cluster_summary"] = {
+                            "clusters": [],
+                            "isolated_suspicious_accounts": []
+                        }
                         st.session_state[
                             "cluster_summary_account_id"
                         ] = account_id
 
-                    st.success(
-                        "Suspicious cluster detection completed."
-                    )
+                    else:
+
+                        with st.spinner(
+                            "Detecting suspicious account clusters..."
+                        ):
+
+                            from backend.app.detection.cluster_detector import (
+                                SuspiciousClusterDetector
+                            )
+
+                            detector = SuspiciousClusterDetector()
+
+                            cluster_df, cluster_summary = (
+                                detector.detect_clusters()
+                            )
+
+                            st.session_state[
+                                "cluster_summary"
+                            ] = cluster_summary
+
+                            st.session_state[
+                                "cluster_summary_account_id"
+                            ] = account_id
+
+                        st.success(
+                            "Suspicious cluster detection completed."
+                        )
 
                     # CLUSTER ANALYSIS
 
@@ -1789,11 +1169,11 @@ elif page == "Account Investigation":
                     "account_id": "Account ID",
                     "rf_risk_probability": st.column_config.NumberColumn(
                         "Random Forest Risk",
-                        format="%.2%%"
+                        format="percent"
                     ),
                     "xgb_risk_probability": st.column_config.NumberColumn(
                         "XGBoost Risk",
-                        format="%.2%%"
+                        format="percent"
                     ),
                     "rf_classification": "RF Classification",
                     "xgb_classification": "XGB Classification",
